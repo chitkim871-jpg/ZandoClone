@@ -5,6 +5,7 @@ import SearchBar from "./SearchBar";
 
 export default function Navbar() {
   const [openNotification, setOpenNotification] = useState(false);
+  const [activeMenu, setActiveMenu] = useState(null);
   return (
     <header className="shadow-md bg-white relative z-50">
       <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
@@ -13,18 +14,27 @@ export default function Navbar() {
         <ul className="flex gap-8 font-medium">
 
           {/* WOMEN */}
-          <li className="relative group">
+          <li
+            className="relative"
+            onMouseEnter={() => setActiveMenu("women")}
+            onMouseLeave={() => setActiveMenu(null)}
+          >
             <span className="cursor-pointer py-6 block">WOMEN</span>
 
             {/* Mega Menu */}
-            <div className="fixed left-0 top-20 w-full bg-white shadow-lg border-t opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-300 z-50">
+            <div
+              className={`fixed left-0 top-20 w-full bg-white shadow-lg border-t z-50 transition-all duration-300 ${activeMenu === "women"
+                ? "opacity-100 visible"
+                : "opacity-0 invisible"
+                }`}
+            >
               <div className="max-w-7xl mx-auto px-10 py-8 grid grid-cols-6 gap-10 text-[14px]">
 
                 {/* New In */}
                 <div>
-                  <h3 className="font-bold mb-4">New In</h3>
+                  <h3 className="font-bold mb-4"><Link to="/women">New In</Link></h3>
                   <ul className="space-y-2 text-gray-600">
-                    <li><Link to="/women">KIDS</Link></li>
+                    <li>KIDS</li>
                     <li>Lifestyle</li>
                     <li>Smart Casual</li>
                     <li>Sportlife</li>
@@ -111,15 +121,23 @@ export default function Navbar() {
           </li>
 
           {/* Man */}
-          <li className="relative group">
+          <li className="relative group"
+            onMouseEnter={() => setActiveMenu("men")}
+            onMouseLeave={() => setActiveMenu(null)}
+          >
             <span className="cursor-pointer py-6 block">MEN</span>
 
             {/* Mega Menu */}
-            <div className="fixed left-0 top-20 w-full bg-white shadow-lg border-t opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-300 z-50">
+            <div
+              className={`fixed left-0 top-20 w-full bg-white shadow-lg border-t z-50 transition-all duration-300 ${activeMenu === "men"
+                ? "opacity-100 visible"
+                : "opacity-0 invisible"
+                }`}
+            >
               <div className="max-w-7xl mx-auto px-10 py-8 grid grid-cols-6 gap-10 text-[14px]">
 
                 <div>
-                  <h3 className="font-bold mb-4">New In</h3>
+                  <h3 className="font-bold mb-4"><Link to="/men">New In</Link></h3>
                   <ul className="space-y-2 text-gray-600">
                     <li>All</li>
                     <li>Lifestyle</li>
@@ -199,11 +217,18 @@ export default function Navbar() {
           </li>
 
           {/* KIDS */}
-          <li className="relative group">
+          <li className="relative group"
+            onMouseEnter={() => setActiveMenu("kids")}
+            onMouseLeave={() => setActiveMenu(null)}>
             <span className="cursor-pointer py-6 block">KIDS</span>
 
             {/* Mega Menu */}
-            <div className="fixed left-0 top-20 w-full bg-white shadow-lg border-t opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-300 z-50">
+            <div
+              className={`fixed left-0 top-20 w-full bg-white shadow-lg border-t z-50 transition-all duration-300 ${activeMenu === "kids"
+                ? "opacity-100 visible"
+                : "opacity-0 invisible"
+                }`}
+            >
               <div className="max-w-7xl mx-auto px-10 py-8 grid grid-cols-6 gap-10 text-[14px]">
 
                 {/* Boys */}
@@ -240,11 +265,18 @@ export default function Navbar() {
             </div>
           </li>
           {/* Z.HOME */}
-          <li className="relative group">
+          <li className="relative group"
+            onMouseEnter={() => setActiveMenu("zhome")}
+            onMouseLeave={() => setActiveMenu(null)}>
             <span className="cursor-pointer py-6 block">Z.HOME</span>
 
             {/* Mega Menu */}
-            <div className="fixed left-0 top-20 w-full bg-white shadow-lg border-t opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-300 z-50">
+            <div
+              className={`fixed left-0 top-20 w-full bg-white shadow-lg border-t z-50 transition-all duration-300 ${activeMenu === "zhome"
+                ? "opacity-100 visible"
+                : "opacity-0 invisible"
+                }`}
+            >
               <div className="max-w-7xl mx-auto px-10 py-8 grid grid-cols-6 gap-10 text-[14px]">
 
                 <div>
@@ -284,11 +316,18 @@ export default function Navbar() {
           </li>
 
           {/* Lifestyle */}
-          <li className="relative group">
+          <li className="relative group"
+            onMouseEnter={() => setActiveMenu("lifestyle")}
+            onMouseLeave={() => setActiveMenu(null)}>
             <span className="cursor-pointer py-6 block">LIFESTYLE</span>
 
             {/* Mega Menu */}
-            <div className="fixed left-0 top-20 w-full bg-white shadow-lg border-t opacity-0 invisible group-hover:opacity-100 group-hover:visible transition duration-300 z-50">
+            <div
+              className={`fixed left-0 top-20 w-full bg-white shadow-lg border-t z-50 transition-all duration-300 ${activeMenu === "lifestyle"
+                ? "opacity-100 visible"
+                : "opacity-0 invisible"
+                }`}
+            >
               <div className="max-w-7xl mx-auto px-2 py-14 grid grid-cols-7 gap-10 text-[14px]">
 
                 <div>
