@@ -463,16 +463,14 @@ export default function Navbar() {
 
       {/* Drawer */}
       <div
-        className={`fixed top-0 right-0 h-screen w-full sm:w-105 lg:w-[30%] bg-white shadow-2xl z-100 flex flex-col transition-transform duration-300 ${openNotification
-          ? "translate-x-0"
-          : "translate-x-full"
+        className={`fixed top-0 right-0 h-screen w-full sm:w-130 bg-white shadow-2xl z-50 flex flex-col transition-transform duration-300 ${openNotification ? "translate-x-0" : "translate-x-full"
           }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b shrink-0">
+        <div className="flex items-center justify-between p-5 border-b shrink-0 ">
           <h2 className="text-xl font-bold flex items-center gap-2">
-            <span class="material-symbols-outlined">
-              notifications
+            <span classname="text-base">
+              Notifications
             </span>
           </h2>
 
@@ -482,90 +480,56 @@ export default function Navbar() {
         </div>
 
         {/* Notification List */}
-        <div className="flex-1 overflow-y-auto p-5 space-y-4">
-
+        <div className="flex-1 overflow-y-auto p-4 space-y-4">
           {/* Notifications */}
+          <div className="flex items-start gap-3 p-4 border-b border-gray-200">
+            <span className="material-symbols-outlined ">
+              notifications
+            </span>
+            <div>
+              <p className="font-semibold text-gray-900">
+                🚨 Mid-Year Sale Last Call 🚨
+              </p>
+            </div>
+          </div>
+          <div className="m-1.5 flex items-center justify-center">
+            <img
+              src="https://zandokh.com/image/catalog/banner/2026/ZANDO%20App/Big%20Sale%20/l/MidYearSale_PopUp_ZANDO%20(1000x1000)%20(3).jpg"
+              alt="Example"
+              className="w-117.5 h-117.5 object-cover"
+            />
+          </div>
+          <p className="flex items-start gap-3 p-2 text-sm">
+            Get up to 80% OFF your favorites. Be the first one to get the deal on ZANDO APP today! 🤩
+          </p>
+          <button className="w-117.5 h-10 bg-black text-white px-4 py-2 rounded-sm hover:bg-gray-800 ">
+            Shop Now
+          </button>
 
-          <div className="border rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
-            <h3 className="font-semibold">Order Confirmed</h3>
-            <p className="text-gray-500 text-sm">
-              Your order has been confirmed.
-            </p>
+          <div className="flex items-start gap-3 p-4 border-b border-gray-200">
+            <span className="material-symbols-outlined ">
+              notifications
+            </span>
+            <div>
+              <p className="font-semibold text-gray-900">
+                ✨ First Trip, Big Savings! 🚌
+              </p>
+            </div>
           </div>
-
-          <div className="border rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
-            <h3 className="font-semibold">Payment Successful</h3>
-            <p className="text-gray-500 text-sm">
-              Your payment was successful.
-            </p>
+          <div className="m-1.5 flex items-center justify-center">
+            <img
+              src="https://zandokh.com/image/catalog/ZANDO%202026/kkkk/ZandoXBookmebus_1.png"
+              alt="Example"
+              className="w-117.5 h-117.5 object-cover"
+            />
           </div>
-
-          <div className="border rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
-            <h3 className="font-semibold">Order Confirmed</h3>
-            <p className="text-gray-500 text-sm">
-              Your order has been confirmed.
-            </p>
-          </div>
-
-          <div className="border rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
-            <h3 className="font-semibold">Payment Successful</h3>
-            <p className="text-gray-500 text-sm">
-              Your payment was successful.
-            </p>
-          </div>
-          <div className="border rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
-            <h3 className="font-semibold">Order Confirmed</h3>
-            <p className="text-gray-500 text-sm">
-              Your order has been confirmed.
-            </p>
-          </div>
-
-          <div className="border rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
-            <h3 className="font-semibold">Payment Successful</h3>
-            <p className="text-gray-500 text-sm">
-              Your payment was successful.
-            </p>
-          </div>
-          <div className="border rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
-            <h3 className="font-semibold">Order Confirmed</h3>
-            <p className="text-gray-500 text-sm">
-              Your order has been confirmed.
-            </p>
-          </div>
-
-          <div className="border rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
-            <h3 className="font-semibold">Payment Successful</h3>
-            <p className="text-gray-500 text-sm">
-              Your payment was successful.
-            </p>
-          </div>
-          <div className="border rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
-            <h3 className="font-semibold">Order Confirmed</h3>
-            <p className="text-gray-500 text-sm">
-              Your order has been confirmed.
-            </p>
-          </div>
-
-          <div className="border rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
-            <h3 className="font-semibold">Payment Successful</h3>
-            <p className="text-gray-500 text-sm">
-              Your payment was successful.
-            </p>
-          </div>
-          <div className="border rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
-            <h3 className="font-semibold">Order Confirmed</h3>
-            <p className="text-gray-500 text-sm">
-              Your order has been confirmed.
-            </p>
-          </div>
-
-          <div className="border rounded-lg p-4 hover:bg-gray-50 cursor-pointer">
-            <h3 className="font-semibold">Payment Successful</h3>
-            <p className="text-gray-500 text-sm">
-              Your payment was successful.
-            </p>
-          </div>
-
+          <p className="flex items-start gap-3 p-2 text-sm">
+            Enjoy $3 OFF your first BookMeBus booking with code BMBZD! Travel with ease and discover your next fashion favorite on ZANDO. 
+            Exclusive to first-time users. Offer valid until 30 June 2026. 🛍️🥳
+          </p>
+          <button className="w-117.5 h-10 bg-black text-white px-4 py-2 rounded-sm hover:bg-gray-800 ">
+            Shop Now
+          </button>
         </div>
       </div>
     </header>
