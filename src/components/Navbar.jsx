@@ -4,7 +4,9 @@ import { FaBell, FaHeart, FaShoppingCart } from "react-icons/fa";
 import SearchBar from "./SearchBar";
 
 export default function Navbar() {
+
   const [openNotification, setOpenNotification] = useState(false);
+  const [openshopping, setOpenshopping] = useState(false);
   const [activeMenu, setActiveMenu] = useState(null);
   return (
     <header className="shadow-md bg-white relative z-50">
@@ -420,8 +422,14 @@ export default function Navbar() {
         {/* RIGHT ICONS */}
         <div className="flex items-center gap-5">
           {/* Notification */}
-          <button onClick={() => setOpenNotification(true)}>
-            <span class="material-symbols-outlined">
+          {/* Notification */}
+          <button
+            onClick={() => {
+              setOpenshopping(false);
+              setOpenNotification(true);
+            }}
+          >
+            <span className="material-symbols-outlined">
               notifications
             </span>
           </button>
@@ -433,11 +441,17 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <Link to="/cart">
-            <span class="material-symbols-outlined">
+          {/* Shopping */}
+          <button
+            onClick={() => {
+              setOpenNotification(false);
+              setOpenshopping(true);
+            }}
+          >
+            <span className="material-symbols-outlined">
               shopping_bag
             </span>
-          </Link>
+          </button>
 
           <Link to="/login" className="border px-4 py-2 rounded">
             LOGIN
@@ -524,12 +538,63 @@ export default function Navbar() {
             />
           </div>
           <p className="flex items-start gap-3 p-2 text-sm">
-            Enjoy $3 OFF your first BookMeBus booking with code BMBZD! Travel with ease and discover your next fashion favorite on ZANDO. 
+            Enjoy $3 OFF your first BookMeBus booking with code BMBZD! Travel with ease and discover your next fashion favorite on ZANDO.
             Exclusive to first-time users. Offer valid until 30 June 2026. 🛍️🥳
           </p>
           <button className="w-117.5 h-10 bg-black text-white px-4 py-2 rounded-sm hover:bg-gray-800 ">
             Shop Now
           </button>
+        </div>
+      </div>
+
+      {/* Overlay shopping */}
+      {/* Overlay */}
+      <div
+        onClick={() => setOpenshopping(false)}
+        className={`fixed inset-0 bg-black/40 transition-opacity duration-300 z-40 ${openshopping
+          ? "opacity-100 visible"
+          : "opacity-0 invisible"
+          }`}
+      />
+
+      {/* Drawer */}
+      <div
+        className={`fixed top-0 right-0 h-screen w-full sm:w-130 bg-white shadow-2xl z-50 flex flex-col transition-transform duration-300 ${openshopping
+          ? "translate-x-0"
+          : "translate-x-full"
+          }`}
+      >
+        <div className="flex items-center justify-between p-5 border-b shrink-0">
+          <button onClick={() => setOpenshopping(false)}>
+            ✕
+          </button>
+          <span class="material-symbols-outlined">
+            favorite
+          </span>
+        </div>
+
+        <div className="flex-1 flex flex-col items-center justify-center px-8 text-center">
+          <h1 className="text-3xl font-bold mb-4">
+            Your bag is empty
+          </h1>
+
+          <p className="text-gray-600 text-1xl max-w-sm mb-2">
+            Check out our latest arrivals stay up-to-date with latest styles
+          </p>
+
+          <h2 className="text-2xl font-medium mb-2">
+            Start shopping
+          </h2>
+
+          <div className="w-full max-w-md space-y-2">
+            <button className="w-full h-12 bg-black text-white rounded hover:bg-gray-800">
+              Shop women
+            </button>
+
+            <button className="w-full h-12 bg-black text-white rounded hover:bg-gray-800">
+              Shop men
+            </button>
+          </div>
         </div>
       </div>
     </header>
