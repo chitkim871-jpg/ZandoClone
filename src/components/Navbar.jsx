@@ -1,11 +1,67 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
+import {useState} from "react";
 import { FaBell, FaHeart, FaShoppingCart } from "react-icons/fa";
 import SearchBar from "./SearchBar";
+import { useRef, useEffect } from "react";
 
 export default function Navbar() {
+
   const [openNotification, setOpenNotification] = useState(false);
+  const [openshopping, setOpenshopping] = useState(false);
+  const [openLogin, setOpenLogin] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [activeMenu, setActiveMenu] = useState(null);
+  const [activeTab, setActiveTab] = useState("login");
+
+  const provinces = [
+    "Banteay Meanchey",
+    "Battambang",
+    "Kampong Cham",
+    "Kampong Chhnang",
+    "Kampong Speu",
+    "Kampong Thom",
+    "Kampot",
+    "Kandal",
+    "Kep",
+    "Koh Kong",
+    "Kratie",
+    "Mondulkiri",
+    "Oddar Meanchey",
+    "Pailin",
+    "Phnom Penh",
+    "Preah Vihear",
+    "Prey Veng",
+    "Pursat",
+    "Ratanakiri",
+    "Siem Reap",
+    "Preah Sihanouk",
+    "Stung Treng",
+    "Svay Rieng",
+    "Takeo",
+    "Tboung Khmum",
+  ];
+
+  const [openProvince, setOpenProvince] = useState(false);
+  const [selectedProvince, setSelectedProvince] = useState("");
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (
+        dropdownRef.current &&
+        !dropdownRef.current.contains(e.target)
+      ) {
+        setOpenProvince(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () =>
+      document.removeEventListener(
+        "mousedown",
+        handleClickOutside
+      );
+  }, []);
+  const dropdownRef = useRef(null);
   return (
     <header className="shadow-md bg-white relative z-50">
       <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
@@ -420,8 +476,14 @@ export default function Navbar() {
         {/* RIGHT ICONS */}
         <div className="flex items-center gap-5">
           {/* Notification */}
-          <button onClick={() => setOpenNotification(true)}>
-            <span class="material-symbols-outlined">
+          {/* Notification */}
+          <button
+            onClick={() => {
+              setOpenshopping(false);
+              setOpenNotification(true);
+            }}
+          >
+            <span className="material-symbols-outlined">
               notifications
             </span>
           </button>
@@ -433,22 +495,31 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <Link to="/cart">
-            <span class="material-symbols-outlined">
+          {/* Shopping */}
+          <button
+            onClick={() => {
+              setOpenNotification(false);
+              setOpenshopping(true);
+            }}
+          >
+            <span className="material-symbols-outlined">
               shopping_bag
             </span>
-          </Link>
+          </button>
 
-          <Link to="/login" className="border px-4 py-2 rounded">
+          <button
+            onClick={() => setOpenLogin(true)}
+            className="bg-black text-white px-4 py-2 rounded"
+          >
             LOGIN
-          </Link>
+          </button>
 
-          <Link
-            to="/register"
+          <button
+            onClick={() => setOpenLogin(true)}
             className="bg-black text-white px-4 py-2 rounded"
           >
             REGISTER
-          </Link>
+          </button>
         </div>
 
       </nav>
@@ -524,7 +595,7 @@ export default function Navbar() {
             />
           </div>
           <p className="flex items-start gap-3 p-2 text-sm">
-            Enjoy $3 OFF your first BookMeBus booking with code BMBZD! Travel with ease and discover your next fashion favorite on ZANDO. 
+            Enjoy $3 OFF your first BookMeBus booking with code BMBZD! Travel with ease and discover your next fashion favorite on ZANDO.
             Exclusive to first-time users. Offer valid until 30 June 2026. 🛍️🥳
           </p>
           <button className="w-117.5 h-10 bg-black text-white px-4 py-2 rounded-sm hover:bg-gray-800 ">
@@ -532,6 +603,318 @@ export default function Navbar() {
           </button>
         </div>
       </div>
+
+      {/* Overlay shopping */}
+      {/* Overlay */}
+      <div
+        onClick={() => setOpenshopping(false)}
+        className={`fixed inset-0 bg-black/40 transition-opacity duration-300 z-40 ${openshopping
+          ? "opacity-100 visible"
+          : "opacity-0 invisible"
+          }`}
+      />
+
+      {/* Drawer */}
+      <div
+        className={`fixed top-0 right-0 h-screen w-full sm:w-130 bg-white shadow-2xl z-50 flex flex-col transition-transform duration-300 ${openshopping
+          ? "translate-x-0"
+          : "translate-x-full"
+          }`}
+      >
+        <div className="flex items-center justify-between p-5 border-b shrink-0">
+          <button onClick={() => setOpenshopping(false)}>
+            ✕
+          </button>
+          <span class="material-symbols-outlined">
+            favorite
+          </span>
+        </div>
+
+        <div className="flex-1 flex flex-col items-center justify-center px-8 text-center">
+          <h1 className="text-3xl font-bold mb-4">
+            Your bag is empty
+          </h1>
+
+          <p className="text-gray-600 text-1xl max-w-sm mb-2">
+            Check out our latest arrivals stay up-to-date with latest styles
+          </p>
+
+          <h2 className="text-2xl font-medium mb-2">
+            Start shopping
+          </h2>
+
+          <div className="w-full max-w-md space-y-2">
+            <button className="w-full h-12 bg-black text-white rounded hover:bg-gray-800">
+              Shop women
+            </button>
+
+            <button className="w-full h-12 bg-black text-white rounded hover:bg-gray-800">
+              Shop men
+            </button>
+          </div>
+        </div>
+      </div>
+      {/* Login Modal */}
+      {openLogin && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+          <div className="bg-white w-100 max-w-[95%] rounded-lg shadow-lg p-6">
+
+            {/* Header */}
+            <div className="flex items-center justify-between border-b mb-6">
+              <div className="flex">
+                <button
+                  onClick={() => setActiveTab("login")}
+                  className={`pb-3 mr-8 font-semibold border-b-2 ${activeTab === "login"
+                    ? "border-black text-black"
+                    : "border-transparent text-gray-500"
+                    }`}
+                >
+                  LOGIN
+                </button>
+
+                <button
+                  onClick={() => setActiveTab("register")}
+                  className={`pb-3 font-semibold border-b-2 ${activeTab === "register"
+                    ? "border-black text-black"
+                    : "border-transparent text-gray-500"
+                    }`}
+                >
+                  REGISTER
+                </button>
+              </div>
+
+              <button
+                onClick={() => setOpenLogin(false)}
+                className="text-2xl"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* LOGIN */}
+            {activeTab === "login" ? (
+              <>
+                <p className="text-gray-500 mb-2">Mobile number</p>
+
+                <input
+                  type="tel"
+                  placeholder="Enter phone number"
+                  className="w-full border rounded p-3 mb-4"
+                />
+
+                <p className="text-gray-500 mb-2">Password</p>
+
+                <div className="relative mb-5">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Enter password"
+                    className="w-full border rounded p-3 pr-12"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2"
+                  >
+                    <span className="material-symbols-outlined">
+                      {showPassword ? "visibility_off" : "visibility"}
+                    </span>
+                  </button>
+                </div>
+
+                <button className="w-full bg-black text-white py-3 rounded font-semibold hover:bg-gray-800">
+                  LOGIN
+                </button>
+
+                <p className="text-center mt-5 font-semibold hover:underline cursor-pointer">
+                  Forgot your password?
+                </p>
+
+                <p className="text-center my-5">OR</p>
+
+                <button className="w-full border rounded py-3 flex items-center justify-center gap-3 hover:bg-gray-50">
+                  <img
+                    src="https://www.svgrepo.com/show/475656/google-color.svg"
+                    alt="Google"
+                    className="w-5 h-5"
+                  />
+                  Continue with Google
+                </button>
+
+                <p className="text-center mt-8 text-gray-600">
+                  New to ZANDO?
+                  <button
+                    onClick={() => setActiveTab("register")}
+                    className="ml-1 font-semibold text-black hover:underline"
+                  >
+                    Register
+                  </button>
+                </p>
+              </>
+            ) : (
+              <>
+                <div className="flex items-center gap-4 mb-5 flex-wrap">
+                  <p className="text-gray-700">
+                    Gender <span className="text-gray-500">(Required)</span>
+                  </p>
+
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="gender" className="accent-black" />
+                    <span>Male</span>
+                  </label>
+
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="gender" className="accent-black" />
+                    <span>Female</span>
+                  </label>
+                </div>
+
+                {/* First & Last Name */}
+                <div className="grid grid-cols-2 gap-3 mb-4">
+                  <div>
+                    <p className="text-gray-700 mb-2">First name</p>
+
+                    <input
+                      type="text"
+                      placeholder="Enter first name"
+                      className="w-full border rounded p-3 outline-none focus:border-black"
+                    />
+                  </div>
+
+                  <div>
+                    <p className="text-gray-700 mb-2">Last name</p>
+
+                    <input
+                      type="text"
+                      placeholder="Enter last name"
+                      className="w-full border rounded p-3 outline-none focus:border-black"
+                    />
+                  </div>
+                </div>
+
+                {/* Mobile */}
+                <div className="mb-4">
+                  <p className="text-gray-700 mb-2">Mobile number</p>
+
+                  <input
+                    type="tel"
+                    placeholder="Enter phone number"
+                    className="w-full border rounded p-3 outline-none focus:border-black"
+                  />
+                </div>
+
+                {/* Email */}
+                <div className="mb-6">
+                  <p className="text-gray-700 mb-2">Email</p>
+
+                  <input
+                    type="email"
+                    placeholder="Enter email"
+                    className="w-full border rounded p-3 outline-none focus:border-black"
+                  />
+                </div>
+
+                {/* Country & Province */}
+                <div className="grid grid-cols-2 gap-3 mb-8">
+
+                  {/* Country */}
+                  <button
+                    className="border rounded p-3 flex justify-between items-center"
+                  >
+                    Cambodia
+
+                    <span className="material-symbols-outlined">
+                      keyboard_arrow_down
+                    </span>
+                  </button>
+
+                  {/* Province */}
+                  <div className="relative" ref={dropdownRef}>
+
+                    <button
+                      type="button"
+                      onClick={() => setOpenProvince(!openProvince)}
+                      className="w-full border rounded p-3 flex justify-between items-center"
+                    >
+                      <span
+                        className={
+                          selectedProvince
+                            ? "text-black"
+                            : "text-gray-400"
+                        }
+                      >
+                        {selectedProvince || "City/Province"}
+                      </span>
+
+                      <span
+                        className={`material-symbols-outlined transition ${openProvince ? "rotate-180" : ""
+                          }`}
+                      >
+                        keyboard_arrow_down
+                      </span>
+                    </button>
+
+                    {openProvince && (
+                      <div className="absolute left-0 right-0 top-full mt-1 bg-white border rounded shadow-lg max-h-60 overflow-y-auto z-50">
+
+                        {provinces.map((province) => (
+                          <button
+                            key={province}
+                            type="button"
+                            onClick={() => {
+                              setSelectedProvince(province);
+                              setOpenProvince(false);
+                            }}
+                            className={`w-full text-left px-4 py-3 hover:bg-gray-100 ${selectedProvince === province
+                                ? "bg-gray-100 font-medium"
+                                : ""
+                              }`}
+                          >
+                            {province}
+                          </button>
+                        ))}
+
+                      </div>
+                    )}
+
+                  </div>
+
+                </div>
+
+                {/* Create Account */}
+                <button className="w-full bg-black text-white py-3 rounded font-semibold hover:bg-gray-800">
+                  CREATE ACCOUNT
+                </button>
+
+                <p className="text-center my-5">OR</p>
+
+                {/* Google */}
+                <button className="w-full border rounded py-3 flex items-center justify-center gap-3 hover:bg-gray-50">
+                  <img
+                    src="https://www.svgrepo.com/show/475656/google-color.svg"
+                    alt="Google"
+                    className="w-5 h-5"
+                  />
+
+                  Continue with Google
+                </button>
+
+                {/* Login */}
+                <p className="text-center mt-8 text-gray-600">
+                  Already have an account?
+                  <button
+                    onClick={() => setActiveTab("login")}
+                    className="ml-1 font-medium text-black hover:underline"
+                  >
+                    Login
+                  </button>
+                </p>
+              </>
+            )}
+          </div>
+        </div>
+      )}
+      ``
     </header>
   );
 }
