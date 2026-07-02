@@ -7,8 +7,9 @@ function App() {
     <>
       <Navbar />
       <AppRoutes />
+      
     </>
   );
-}
+} 
 
 export default App;
