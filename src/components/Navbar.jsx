@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import {useState} from "react";
-import { FaBell, FaHeart, FaShoppingCart } from "react-icons/fa";
 import SearchBar from "./SearchBar";
 import { useRef, useEffect } from "react";
 
