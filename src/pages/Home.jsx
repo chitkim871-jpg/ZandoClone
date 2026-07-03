@@ -3,9 +3,15 @@ import home from "../assets/images/home/home.jpg";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
+import { Autoplay } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/navigation";
+
+import slider1 from "../assets/images/home/slider1.png";
+import slider2 from "../assets/images/home/slider2.png";
+import slider3 from "../assets/images/home/slider3.png";
+import slider4 from "../assets/images/home/slider4.png";
 
 export default function Home() {
   const brands = [
@@ -20,6 +26,12 @@ export default function Home() {
     "https://zandokh.com/image/catalog/banner/2026/ZANDO%20Web/Voucher/361_Web%20(8).png",
     "https://zandokh.com/image/catalog/banner/2026/ZANDO%20Web/Voucher/Pomelo_Web%20(8).png",
   ];
+  const brandAutoplay = [
+    slider1,
+    slider2,
+    slider3,
+    slider4,
+  ];
 
   return (
     <div className="max-w-7xl mx-auto">
@@ -29,7 +41,7 @@ export default function Home() {
         <img
           src={home}
           alt="Home"
-          className="w-full rounded-lg object-cover"
+          className="w-full object-cover"
         />
 
         {/* Buttons */}
@@ -89,6 +101,28 @@ export default function Home() {
           ))}
         </Swiper>
       </section>
+      <div className="px-4">
+        <Swiper
+          modules={[Autoplay]}
+          loop
+          autoplay={{
+            delay: 3000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }}
+          slidesPerView={1}
+        >
+          {brandAutoplay.map((brand, index) => (
+            <SwiperSlide key={index}>
+              <img
+                src={brand}
+                alt={`Slide ${index + 1}`}
+                className="w-full object-cover"
+              />
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </div>
 
       <Footer />
     </div>
