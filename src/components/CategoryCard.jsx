@@ -18,7 +18,7 @@ export default function CategoryCard({ product }) {
           className="w-[304px] h-[406px] object-cover"
         />
 
-        <div className="absolute top-3 left-3 bg-red-600 text-white px-2 py-1 rounded">
+        <div className="absolute top-3 left-3 bg-[#DA292E] text-white px-2 py-1 rounded">
           {discount}%
         </div>
 
@@ -30,12 +30,12 @@ export default function CategoryCard({ product }) {
       <div className="p-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-red-600 font-bold">{price}</span>
+            <span className="text-[#DA292E] font-bold">{price}</span>
 
             <span className="line-through text-gray-400">{oldPrice}</span>
           </div>
 
-          <button className="hover:text-red-500 transition">
+          <button className="hover:text-[#DA292E] transition">
             <span className="material-symbols-outlined">favorite</span>
           </button>
         </div>
