@@ -20,10 +20,54 @@ export default function Lifestyle() {
     "Customer Rating",
   ];
 
+  const categoryItems = [
+    {
+      id: 1,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041368/JOTOYS%20(8)-cr-450x672.jpg",
+      name: "Regular Sweatshirt",
+      price: 5.99,
+      originalPrice: 19.95,
+      discount: 70,
+      brand: "JOTOYS",
+      colors: ["#000000", "#8BC34A"],
+    },
+    {
+      id: 2,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041369/JOTOYS%20(7)-cr-450x672.jpg",
+      name: "Mini Karo Skirt",
+      price: 3.32,
+      originalPrice: 16.59,
+      discount: 60,
+      brand: "TEN11",
+      colors: ["#ffffff", "#000000"],
+    },
+    {
+      id: 3,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041369/JOTOYS%20(7)-cr-450x672.jpg",
+      name: "Denim Cargo Jeans",
+      price: 7.98,
+      originalPrice: 26.59,
+      discount: 60,
+      brand: "ZANDO",
+      colors: ["#2F4F4F", "#A9A9A9"],
+    },
+    {
+      id: 4,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041370/JOTOYS%20(8)-cr-450x672.jpg",
+      name: "Regular T-Shirts With Print",
+      price: 4.38,
+      originalPrice: 14.59,
+      discount: 60,
+      brand: "TEN11",
+      colors: ["pink", "black"],
+    },
+  ];
+
+  
   return (
-    <div className="min-h-screen bg-[#f5f5f5] flex justify-center pt-6 ">
-      <div className="w-[1322px] bg-white">
-        <div className="flex items-center justify-between h-[60px]">
+    <div className="min-h-screen bg-[#f5f5f5] flex justify-center">
+      <div className="w-[1322px]">
+        <div className="flex items-center justify-between h-[60px] pl-10 pr-10">
           {/* Left */}
           <div className="flex items-center gap-3">
             <h1 className="text-[16px] font-normal">
@@ -68,8 +112,12 @@ export default function Lifestyle() {
             </div>
           </div>
         </div>
-
-        <CategoryCard />
+        <div className="flex flex-wrap gap-2 p-4">
+          {categoryItems.map((item) => (
+            <CategoryCard key={item.id} product={item} />
+          ))}
+        </div>
+        
       </div>
 
       
