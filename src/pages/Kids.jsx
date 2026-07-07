@@ -1,5 +1,6 @@
 import { useState } from "react";
 import CategoryCard from "../components/CategoryCard";
+import Footer from "../components/Footer";
 export default function Kids() {
   const [activeCategory, setActiveCategory] = useState("Toys");
   // Filter button
@@ -28,7 +29,7 @@ export default function Kids() {
       originalPrice: 14.59,
       discount: 20,
       brand: "ZANDO",
-     
+
     },
     {
       id: 2,
@@ -38,7 +39,7 @@ export default function Kids() {
       originalPrice: 15.95,
       discount: 20,
       brand: "ZANDO",
-      colors: ["#ffffff", "#000000"],
+      colors: ["#956B1A", "#FFFFFF"],
     },
     {
       id: 3,
@@ -48,7 +49,7 @@ export default function Kids() {
       originalPrice: 15.95,
       discount: 20,
       brand: "ZANDO",
-      colors: ["#2F4F4F", "#A9A9A9"],
+      colors: ["#000000", "#EDC8AF"],
     },
     {
       id: 4,
@@ -58,7 +59,7 @@ export default function Kids() {
       originalPrice: 12.59,
       discount: 20,
       brand: "ZANDO",
-      colors: ["pink", "black"],
+      colors: ["#008000", "#FFA500"],
     },
     {
       id: 5,
@@ -78,7 +79,7 @@ export default function Kids() {
       originalPrice: 6.95,
       discount: 70,
       brand: "ZANDO",
-  
+
     },
     {
       id: 7,
@@ -88,7 +89,7 @@ export default function Kids() {
       originalPrice: 12.95,
       discount: 70,
       brand: "ZANDO",
-  
+
     },
     {
       id: 8,
@@ -98,7 +99,7 @@ export default function Kids() {
       originalPrice: 37.95,
       discount: 68.51,
       brand: "361°Sport",
-  
+
     },
     {
       id: 9,
@@ -108,7 +109,7 @@ export default function Kids() {
       originalPrice: 37.95,
       discount: 68.51,
       brand: "361°Sport",
-      colors: ["pink", "black"],
+      colors: ["#0000FF", "#90EE90"],
     },
     {
       id: 10,
@@ -118,7 +119,7 @@ export default function Kids() {
       originalPrice: 24.59,
       discount: 67.67,
       brand: "361°Sport",
-      colors: ["pink", "black"],
+
     },
     {
       id: 11,
@@ -128,7 +129,7 @@ export default function Kids() {
       originalPrice: 30.59,
       discount: 67.47,
       brand: "361°Sport",
-      colors: ["pink", "black"],
+
     },
     {
       id: 12,
@@ -138,7 +139,7 @@ export default function Kids() {
       originalPrice: 29.95,
       discount: 66.78,
       brand: "361°Sport",
-      colors: ["pink", "black"],
+
     },
     {
       id: 13,
@@ -148,7 +149,7 @@ export default function Kids() {
       originalPrice: 33.95,
       discount: 64.8,
       brand: "361°Sport",
-      colors: ["pink", "black"],
+
     },
     {
       id: 14,
@@ -158,7 +159,7 @@ export default function Kids() {
       originalPrice: 26.95,
       discount: 63.08,
       brand: "361°Sport",
-      colors: ["pink", "black"],
+
     },
     {
       id: 15,
@@ -168,7 +169,7 @@ export default function Kids() {
       originalPrice: 26.95,
       discount: 63.08,
       brand: "361°Sport",
-      colors: ["pink", "black"],
+
     },
     {
       id: 16,
@@ -178,7 +179,7 @@ export default function Kids() {
       originalPrice: 7.95,
       discount: 60,
       brand: "ZANDO",
-      colors: ["pink", "black"],
+
     },
     {
       id: 17,
@@ -208,7 +209,7 @@ export default function Kids() {
       originalPrice: 8.59,
       discount: 50,
       brand: "ZANDO",
-    
+      colors: ["#FFFFFF", "#90EE90"],
     },
     {
       id: 20,
@@ -218,7 +219,7 @@ export default function Kids() {
       originalPrice: 15.59,
       discount: 60,
       brand: "ZANDO",
-   
+
     },
     {
       id: 21,
@@ -228,7 +229,7 @@ export default function Kids() {
       originalPrice: 11.59,
       discount: 50,
       brand: "ZANDO",
-   
+
     },
     {
       id: 22,
@@ -238,7 +239,7 @@ export default function Kids() {
       originalPrice: 20.59,
       discount: 41.96,
       brand: "361°Sport",
-      colors: ["pink", "black"],
+
     },
     {
       id: 23,
@@ -248,7 +249,7 @@ export default function Kids() {
       originalPrice: 11.95,
       discount: 40,
       brand: "ZANDO",
-   
+
     },
     {
       id: 24,
@@ -258,169 +259,173 @@ export default function Kids() {
       originalPrice: 12.59,
       discount: 40,
       brand: "ZANDO",
-      colors: ["pink", "black"],
+
     },
     {
       id: 25,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-03/1322510418/H7_06863-cr-450x672.jpg",
-      name: "Skateboarding Sneakers",
-      price: 18.35,
-      originalPrice: 30.59,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2025-09/53132509025/ZD__6100.jpg",
+      name: "Regular Cargo Shorts",
+      price: 7.55,
+      originalPrice: 12.59,
       discount: 40,
-      brand: "361°Sport",
-      colors: ["pink", "black"],
+      brand: "ZANDO",
+
     },
     {
       id: 26,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2025-06/5572411002/shoes10039-cr-450x672.jpg",
-      name: "Skateboarding Sneakers",
-      price: 22.77,
-      originalPrice: 37.95,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2025-09/53242509003/ZD__5412.jpg",
+      name: "Regular Cargo Shorts",
+      price: 7.55,
+      originalPrice: 12.59,
       discount: 40,
-      brand: "361°Sport",
-      colors: ["pink", "black"],
+      brand: "ZANDO",
+
     },
+
+
     {
       id: 27,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2025-09/1322507351/ZD__1940-cr-450x672.jpg",
-      name: "Running Sneakers",
-      price: 14.75,
-      originalPrice: 24.59,
-      discount: 40,
-      brand: "361°Sport",
-      colors: ["pink", "black"],
-    },
-    {
-      id: 28,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2025-09/1322506334/ZD__1918-cr-450x672.jpg",
-      name: "Straight Leg Trouser With Elastic WaistbandRegular T-Shirts With Print",
-      price: 6.95,
-      originalPrice: 11.59,
-      discount: 40,
-      brand: "ZANDO",
-      colors: ["pink", "black"],
-    },
-    {
-      id: 29,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2025-12/53112505021/ZD__9388-cr-450x672.jpg",
-      name: "Stripe Polo Shirt",
-      price: 7.17,
-      originalPrice: 11.95,
-      discount: 40,
-      brand: "ZANDO",
-   
-    },
-    {
-      id: 30,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-02/53112508015/TAKK8153-cr-450x672.jpg",
-      name: "Graphic Sweatshirt",
-      price: 26.97,
-      originalPrice: 44.95,
-      discount: 40,
-      brand: "361°Sport",
-      colors: ["pink", "black"],
-    },
-    {
-      id: 31,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-03/56112508003/TAKK8121-cr-450x672.jpg",
-      name: "Skateboarding Sneakers",
-      price: 22.07,
-      originalPrice: 33.95,
-      discount: 35,
-      brand: "361°Sport",
-    
-    },
-    {
-      id: 32,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-03/1322510386/H7_06603-cr-450x672.jpg",
-      name: "Skateboarding Sneakers",
-      price: 19.88,
-      originalPrice: 30.59,
-      discount: 35,
-      brand: "361°Sport",
-  
-    },
-    {
-      id: 33,
       image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-03/14225081354/H7_06789-cr-450x672.jpg",
       name: "Skateboarding Sneakers",
       price: 19.88,
       originalPrice: 30.59,
       discount: 35,
       brand: "361°Sport",
-      colors: ["pink", "black"],
+
     },
     {
-      id: 34,
+      id: 28,
       image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-05/5312508009/1-cr-450x672.jpg",
       name: "Lifestyle Sneakers",
       price: 22.07,
       originalPrice: 33.95,
       discount: 35,
       brand: "361°Sport",
-   
+      colors: ["#800080", "#8B4513"],
     },
     {
-      id: 35,
+      id: 29,
       image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2025-08/53112503005/ZANDO210820259017-cr-450x672.jpg",
       name: "Skateboarding Sneakers",
       price: 19.88,
       originalPrice: 30.59,
       discount: 35,
       brand: "361°Sport",
-      colors: ["pink", "black"],
+
     },
     {
-      id: 36,
+      id: 30,
       image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2025-08/53112503007/ZD__0014-cr-450x672.jpg",
       name: "Sweatshirt With Printed",
       price: 20.53,
       originalPrice: 31.59,
       discount: 35,
       brand: "361°Sport",
-      colors: ["pink", "black"],
+
     },
     {
-      id: 37,
+      id: 31,
       image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2025-09/53112503006/ZD__0003-cr-450x672.jpg",
       name: "Regular Sweatshirt",
       price: 18.82,
       originalPrice: 28.95,
       discount: 35,
       brand: "361°Sport",
-      colors: ["pink", "black"],
+
     },
     {
-      id: 38,
+      id: 32,
       image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2025-11/53112505017/ZD__9376-cr-450x672.jpg",
       name: "Sweat Shirt With Zip",
       price: 23.37,
       originalPrice: 35.95,
       discount: 35,
       brand: "361°Sport",
-      colors: ["pink", "black"],
+
     },
     {
-      id: 39,
+      id: 33,
       image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2025-12/53132505011/ZD__9357-cr-450x672.jpg",
       name: "Sport Life Jacket",
       price: 29.22,
       originalPrice: 44.95,
       discount: 35,
       brand: "361°Sport",
-  
+
     },
     {
-      id: 40,
+      id: 34,
       image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-04/5312508002/H7_00642-cr-450x672.jpg",
+      name: "Sweatshirt With Printed",
+      price: 20.53,
+      originalPrice: 31.59,
+      discount: 35,
+      brand: "361°Sport",
+      colors: ["#0000FF", "#000000"],
+
+    },
+    {
+      id: 35,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-04/5312508003/H7_00527.jpg",
+      name: "Regular Sweatshirt",
+      price: 18.82,
+      originalPrice: 28.95,
+      discount: 35,
+      brand: "361°Sport",
+      colors: ["#000000", "#87CEEB"],
+
+    },
+    {
+      id: 36,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-04/5312508008/5312508008/H7_00570.jpg",
+      name: "Sweat Shirt With Zip",
+      price: 23.37,
+      originalPrice: 35.95,
+      discount: 35,
+      brand: "361°Sport",
+
+    },
+    {
+      id: 37,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-04/5312508005/H7_00275.jpg",
+      name: "Sport Life Jacket",
+      price: 29.22,
+      originalPrice: 44.95,
+      discount: 35,
+      brand: "361°Sport",
+
+    },
+    {
+      id: 38,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-04/53142508002/H7_00472.jpg",
       name: "Sweat Shirt With Zip",
       price: 21.83,
       originalPrice: 33.59,
       discount: 35,
       brand: "361°Sport",
-  
+
     },
-   
+    {
+      id: 39,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-04/53142508005/H7_00632.jpg",
+      name: "Sport Life Jacket",
+      price: 24.67,
+      originalPrice: 37.95,
+      discount: 35,
+      brand: "361°Sport",
+
+    },
+    {
+      id: 40,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-05/5312508001%20purple/1.jpg",
+      name: "Graphic Sweatshirt",
+      price: 13.38,
+      originalPrice: 20.59,
+      discount: 35,
+      brand: "361°Sport",
+
+    },
+
   ];
 
   return (
@@ -476,8 +481,8 @@ export default function Kids() {
             <CategoryCard key={item.id} product={item} />
           ))}
         </div>
+        <Footer />
       </div>
-
     </div>
   );
 } 

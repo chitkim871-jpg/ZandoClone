@@ -304,7 +304,7 @@ export default function Navbar() {
                 {/* Girls */}
                 <div>
                   <h3 className="font-bold text-[16px] mb-4">
-                    <Link to="/kids">Girls</Link>
+                    <Link to="/girl">Girls</Link>
                   </h3>
 
                   <ul className="space-y-2 text-[16px] text-gray-600">
