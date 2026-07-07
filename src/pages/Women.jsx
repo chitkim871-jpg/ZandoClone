@@ -99,7 +99,7 @@ function ProductCard({ product }) {
                 style={{ backgroundColor: color }}
               />
             ))}
-            
+
             {product.id === 1 && (
               <span className="text-[15px] text-gray-500 font-normal leading-none pl-0.5 select-none">
                 +
@@ -172,7 +172,7 @@ export default function Women() {
       name: "Cropped Windbreaker Jacket",
       price: "US $47.95",
       brand: "361° Sport",
-      
+
     },
     {
       id: 6,
@@ -184,85 +184,81 @@ export default function Women() {
     },
     {
       id: 7,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/22225121882/STU_2786-cr-450x672.jpg",
-      name: "Classic Straight Denim",
-      price: "US $24.50",
-      brand: "ROUTINE",
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/22226022126/STU_2865-cr-450x672.jpg",
+      name: "Ribbed Smiley Tank Top",
+      price: "US $8.95",
+      brand: "TEN11",
       colors: [],
     },
     {
       id: 8,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/5262511025/STU_2709-cr-450x672.jpg",
-      name: "Urban Track Pants",
-      price: "US $29.95",
-      brand: "361° Sport",
-      colors: ["#000000"],
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/12226042829/STU_2954-cr-450x672.jpg",
+      name: "Graphic Crop Tee",
+      price: "US $10.59",
+      brand: "ZANDO",
     },
     {
       id: 9,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/2212512005/PTAK3499-cr-450x672.jpg",
-      name: "Minimalist Ribbed Tee",
-      price: "US $6.99",
-      originalPrice: "US $8.99",
-      discount: 22,
-      brand: "SLY",
-      colors: ["#FEF9E7", "#6E2C00"],
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/5232511029/STU_2448-cr-450x672.jpg",
+      name: "Active Running Shorts",
+      price: "US $23.95",
+      brand: "361° Sport",
+
     },
     {
       id: 10,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/22226022130/STU_2973-cr-450x672.jpg",
-      name: "A-Line Cargo Skirt",
-      price: "US $21.00",
-      brand: "LIDER",
-      colors: [],
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/22226022122/STU_1617-cr-450x672.jpg",
+      name: "Textured Wrap Mini Skort",
+      price: "US $15.58",
+      brand: "TEN11",
+      colors: ["#FFFDD0", "#FFFFFF"],
     },
     {
       id: 11,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/22225121882/STU_2786-cr-450x672.jpg",
-      name: "Vintage Loose Jeans",
-      price: "US $26.00",
-      brand: "RVB",
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/12226022678/STU_1570-cr-450x672.jpg",
+      name: "Polka Dot Midi Skirt",
+      price: "US $16.95",
+      brand: "ZANDO",
       colors: [],
     },
     {
       id: 12,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/5262511025/STU_2709-cr-450x672.jpg",
-      name: "Comfy Training Sweatpants",
-      price: "US $32.00",
-      brand: "361° Sport",
-      colors: ["#7F8C8D"],
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/10112606153/LASOL%20(2)-cr-450x672.jpg",
+      name: "SHADOW TEE ABSTRAC",
+      price: "US $15.59",
+      brand: "Tag Space | LASOL",
+
     },
     {
       id: 13,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/2212512005/PTAK3499-cr-450x672.jpg",
-      name: "V-Neck Knit Crop Top",
-      price: "US $11.00",
-      brand: "FNOS",
-      colors: ["#FBFCFC"],
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/10112606163/LASOL%20(1)-cr-450x672.jpg",
+      name: "LINE TEE MINIMALIST STRAR",
+      price: "US $15.00",
+      brand: "FNOSTag Space | LASOL",
     },
     {
       id: 14,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/22226022130/STU_2973-cr-450x672.jpg",
-      name: "Chic Wrap Mini Skirt",
-      price: "US $16.50",
-      brand: "INSANE Clo",
-      colors: [],
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/10112606165/LASOL%20(5)-cr-450x672.jpg",
+      name: "OYAL JACKET ZIP ",
+      price: "US $49.59",
+      brand: "FNOSTag Space | LASOL",
+
     },
     {
       id: 15,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/22225121882/STU_2786-cr-450x672.jpg",
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/10112606135/ISC%20(2)-cr-450x672.jpg",
       name: "Relaxed Fit Denim Trouser",
-      price: "US $22.95",
-      brand: "Ripofff",
-      colors: [],
+      price: "US $15.59",
+      brand: "FNOSTag Space | INSANE Clo",
+      colors: ["#0c0c0c", "#777171"],
     },
     {
       id: 16,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/5262511025/STU_2709-cr-450x672.jpg",
-      name: "Streetwear Cargo Joggers",
-      price: "US $38.00",
-      brand: "KMC.STU",
-      colors: ["#000000"],
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/10112606246/TGC%20(5)%20-%20Copy-cr-450x672.jpg",
+      name: "RAGLAN GLITCH M..",
+      price: "US $15.59",
+      brand: "FNOSTag Space | INSANE Clo",
+      colors: ["#0c0c0c", "#FFFFFF"],
     },
   ];
 
@@ -270,75 +266,85 @@ export default function Women() {
   const midSectionItems = [
     {
       id: 17,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041368/JOTOYS%20(8)-cr-450x672.jpg",
-      name: "Collar Polo Shirt",
-      price: "US $23.95",
-      brand: "TEN11",
-      colors: ["#4B5563"],
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-05/12226032648/AV8A0116-cr-450x672.jpg",
+      name: "Floral Mini Dress",
+      price: "US $17.27",
+      originalPrice: "US $21.95",
+      discount: 20,
+      brand: "ZANDO",
+      
     },
     {
       id: 18,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041369/JOTOYS%20(7)-cr-450x672.jpg",
-      name: "Oversized Earth Tee",
-      price: "$6.99",
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-05/12226032654/AV8A9971-cr-450x672.jpg",
+      name: "Beige Midi Skirt",
+      price: "US $14.39",
+      originalPrice: "US $17.95",
+      discount: 20,
       brand: "ZANDO",
-      colors: ["#8B4513", "#EDC8AF"],
     },
     {
       id: 19,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041368/JOTOYS%20(8)-cr-450x672.jpg",
-      name: "Retro Stripe Knit Polo",
-      price: "US $21.50",
-      brand: "GATONI",
-      colors: ["#4B5563"],
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-17/12226032649/STU_1254-cr-450x672.jpg",
+      name: "Knitted Stripe Cardigan",
+      price: "US $16.76",
+      originalPrice: "US $20.95",
+      discount: 20,
+      brand: "ZANDO",
     },
     {
       id: 20,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041369/JOTOYS%20(7)-cr-450x672.jpg",
-      name: "Heavyweight Boxy Tee",
-      price: "$9.50",
-      brand: "ROUTINE",
-      colors: ["#1F2937"],
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-17/12226032719/PTAK0033-cr-450x672.jpg",
+      name: "Stripe Blouse",
+      price: "$13.56",
+      originalPrice: "US $16.95",
+      discount: 20,
+      brand: "ZANDO",
+      
     },
     {
       id: 21,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041368/JOTOYS%20(8)-cr-450x672.jpg",
-      name: "Classic Summer Polo",
-      price: "US $18.00",
-      brand: "HEALING MESH",
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/1212604003/PTAK0291-cr-450x672.jpg",
+      name: "Cropped Tank Top",
+      price: "US $3.96",
+      originalPrice: "US $04.95",
+      discount: 20,
+      brand: "ZANDO",
       colors: [],
+      colors: ["#1F2937","#FFFFFF"],
     },
     {
       id: 22,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041369/JOTOYS%20(7)-cr-450x672.jpg",
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-05/22226022128/PTAK0078-cr-450x672.jpg",
       name: "Graphic Streetwear Tee",
-      price: "$12.99",
-      brand: "ABOUT BROTHERHOOD",
-      colors: ["#8B4513"],
+      price: "US $14.59",
+      brand: "TEN11",
+      
     },
     {
       id: 23,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041368/JOTOYS%20(8)-cr-450x672.jpg",
-      name: "Smart Casual Cotton Polo",
-      price: "US $25.00",
-      brand: "TRIGGER CLUB",
-      colors: ["#4B5563"],
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/10112606118/Washed-Dark-Grey-SEAM-Raglan-Tee%20(4)-cr-450x672.jpg",
+      name: "WASHED DARK GR",
+      price: "US $15.95",
+      brand: "Tag Space| SLY",
+      
     },
     {
       id: 24,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041369/JOTOYS%20(7)-cr-450x672.jpg",
-      name: "Vintage Washed Tee",
-      price: "$14.50",
-      brand: "LASOL",
-      colors: ["#EDC8AF"],
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/10112606095/Solid-Tee%20(8)-cr-450x672.jpg",
+      name: "SOLID TEE",
+      price: "$13.95",
+      brand: "Tag Space| SLY",
+      colors: ["#1F2937","#FFFFFF","#"],
+      
     },
     {
       id: 25,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041368/JOTOYS%20(8)-cr-450x672.jpg",
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/10112606096/Longsleeve-Waffle-Monolith%20(5)-cr-450x672.jpg",
       name: "Premium Pique Polo",
       price: "US $27.95",
-      brand: "TEN11",
-      colors: ["#4B5563"],
+      brand: "TEN11Tag Space| SLY",
+     
     },
     {
       id: 26,
@@ -438,8 +444,8 @@ export default function Women() {
       </div>
 
       {/* Center Black Banner */}
-      <div className="w-full bg-black text-white text-center py-3.5 text-xs tracking-widest font-medium my-6 uppercase select-none">
-        ✦ View More Products ✦
+      <div className="w-full bg-black text-white text-center py-5 text-xs tracking-widest font-bold my-6 uppercase select-none font-[Helvetica,sans-serif]">
+        Shop US$40 Get Free Delivery!
       </div>
 
       {/* Section 2: Mid Section Products */}
