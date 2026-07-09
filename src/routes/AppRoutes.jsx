@@ -9,6 +9,7 @@ import Favorites from "../pages/Favorites.jsx";
 import Cart from "../pages/Cart.jsx";
 import Login from "../pages/Login.jsx";
 import Register from "../pages/Register.jsx";
+import WomenClothing from "../pages/WomenClothing.jsx";
 
 export default function AppRoutes() {
   return (
@@ -23,6 +24,7 @@ export default function AppRoutes() {
       <Route path="/cart" element={<Cart />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/womenclothing" element={<WomenClothing />} />
     </Routes>
   );
 }

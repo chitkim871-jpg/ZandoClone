@@ -101,7 +101,7 @@ export default function Navbar() {
 
                 {/* Clothing */}
                 <div>
-                  <h3 className="font-bold mb-4">Clothing</h3>
+                  <h3 className="font-bold mb-4"><Link to="/womenclothing">Clothing</Link></h3>
                   <ul className="space-y-2 text-gray-600">
                     <li>All</li>
                     <li>Tops</li>
