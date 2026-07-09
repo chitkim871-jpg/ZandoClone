@@ -276,6 +276,7 @@ export default function Women() {
       brand: "FNOSTag Space | INSANE Clo",
       colors: ["#0c0c0c", "#FFFFFF"],
     },
+    
   ];
 
   // Section 2: 14 Products
@@ -393,6 +394,21 @@ export default function Women() {
       price: "US $19.95",
       brand: "TEN11",
     },
+    {
+      id: 31,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/10112607021/SMM%20(5)-cr-450x672.jpg",
+      name: "OVERSIZED GRAPHIC ST",
+      price: "US $34.59",
+      brand: "TEN11",
+    },
+    {
+      id: 32,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-07/10112607020/SMM%20(2)-cr-450x672.jpg",
+      name: "OVERSIZED GRAPHIC LONG",
+      price: "US $34.59",
+      brand: "TEN11",
+      colors: ["#8B4513"],
+    },
   ];
 
   // Section 3: Products
@@ -438,6 +454,36 @@ export default function Women() {
     {
       id: 35,
       image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2025-07/22225051492/ZANDO30.06.20250549-cr-450x672.jpg",
+      name: "Mini Flared Dress",
+      price: "US $9.44",
+      originalPrice: "US $23.59",
+      discount: 60,
+      brand: "TEN11",
+      colors: ["#1F2937", "#FFFFFF"],
+    },
+    {
+      id: 36,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/10112606222/LIDER%20(3)-cr-450x672.jpg",
+      name: "Mini Flared Dress",
+      price: "US $9.44",
+      originalPrice: "US $23.59",
+      discount: 60,
+      brand: "TEN11",
+      colors: ["#1F2937", "#FFFFFF"],
+    },
+    {
+      id: 37,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/10112606199/FBLS%20(1)-cr-450x672.jpg",
+      name: "Mini Flared Dress",
+      price: "US $9.44",
+      originalPrice: "US $23.59",
+      discount: 60,
+      brand: "TEN11",
+      colors: ["#1F2937", "#FFFFFF"],
+    },
+    {
+      id: 38,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/12226042943/STU_1804-cr-450x672.jpg",
       name: "Mini Flared Dress",
       price: "US $9.44",
       originalPrice: "US $23.59",
@@ -809,11 +855,6 @@ export default function Women() {
           <ProductCard key={product.id} product={product} />
         ))}
       </div>
-
-      <div className="w-full bg-black text-white text-center py-5 text-xs tracking-widest font-bold my-6 uppercase select-none font-[Helvetica,sans-serif]">
-        Shop US$40 Get Free Delivery!
-      </div>
-
       {/* Section 3: Second Section Products */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-7 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-8 mb-16">
         {filteredSecondSectionItems.map((product) => (
