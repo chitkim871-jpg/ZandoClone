@@ -396,7 +396,7 @@ export default function Navbar() {
                 </div>
 
                 <div>
-                  <h3 className="font-bold mb-3">Home & living</h3>
+                  <h3 className="font-bold mb-3"><Link to="/lifestyle_living">Home & Living</Link></h3>
                   <ul className="space-y-1 text-gray-600">
                     <li>All</li>
                     <li>Storage</li>
