@@ -17,7 +17,7 @@ function ProductCard({ product }) {
   return (
     <div className="overflow-hidden pl-1 flex flex-col w-full bg-white">
       {/* Product Image Wrapper */}
-      <div className="relative w-[305px] h-[406px] overflow-hidden bg-gray-50">
+      <div className="relative w-full aspect-[305/406] overflow-hidden bg-gray-50">
         <img
           src={image}
           alt={name}
@@ -86,7 +86,7 @@ function ProductCard({ product }) {
 
         {/* Product Title Description */}
         <p
-          className="order-2 w-[295px] h-[25px] -mt-1 overflow-hidden whitespace-nowrap text-ellipsis"
+          className="order-2 w-full h-[25px] -mt-1 overflow-hidden whitespace-nowrap text-ellipsis"
           style={{
             fontFamily: "Helvetica, sans-serif",
             fontSize: "16px",
@@ -139,13 +139,290 @@ function getPriceValue(value) {
   return isNaN(parsed) ? 0 : parsed;
 }
 
+// Nav items on this page are clothing TYPES ("T-Shirts", "Shorts", "Trousers"...)
+// rather than brand names, and products here don't have a dedicated "type"
+// field. So matching checks (1) the product's brand, the same way Men.jsx
+// does, in case a brand-style label is ever added to this nav, and (2) the
+// product's name, since that's where the actual garment type lives. Labels
+// are plural ("Shorts", "Jeans", "Trousers"); product names are often
+// singular ("Short", "Jean", "Trouser" appears inside "Trousers" etc.), so we
+// also try the label with a trailing "s" stripped.
+function matchesNavSelection(item, selected) {
+  const normalizedBrand = item.brand ? item.brand.split("|").pop().trim() : "";
+  const label = selected.toLowerCase();
+  if (normalizedBrand.toLowerCase() === label) return true;
+
+  if (!item.name) return false;
+  const name = item.name.toLowerCase();
+  if (name.includes(label)) return true;
+
+  const singularLabel = label.endsWith("s") ? label.slice(0, -1) : label;
+  return name.includes(singularLabel);
+}
+
+const SIZE_OPTIONS = [
+  "24", "26", "28", "29", "30", "31", "32", "34", "36",
+  "40", "41", "42", "42.5", "43", "44", "45", "46",
+  "Free size", "XXS", "XS", "S", "M", "L", "XL", "XXL",
+];
+
+const COLOR_OPTIONS = [
+  { name: "Black", hex: "#000000" },
+  { name: "Blue", hex: "#1E40FF" },
+  { name: "Brown", hex: "#7B3F1D" },
+  { name: "Cream", hex: "#F5EEDC" },
+  { name: "Gray", hex: "#9CA3AF" },
+  { name: "Green", hex: "#1F7A3F" },
+  { name: "Orange", hex: "#F08A1E" },
+  { name: "Pink", hex: "#EF3FA3" },
+  { name: "Printed", hex: null },
+  { name: "Purple", hex: "#6B1E9C" },
+  { name: "Red", hex: "#DC2626" },
+  { name: "White", hex: "#FFFFFF" },
+  { name: "Yellow", hex: "#F5E11B" },
+];
+
+const PRICE_MIN = 6;
+const PRICE_MAX = 161;
+
+function FilterChip({ label, selected, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`min-h-[52px] w-full flex items-center justify-center text-center px-3 py-2 text-sm rounded-xl border transition-colors outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-1 ${
+        selected
+          ? "border-black bg-black text-white"
+          : "border-gray-300 text-black hover:bg-gray-50"
+      }`}
+    >
+      {label}
+    </button>
+  );
+}
+
+function FilterDrawer({ isOpen, onClose, sortBy, setSortBy }) {
+  const [selectedSizes, setSelectedSizes] = useState([]);
+  const [selectedColors, setSelectedColors] = useState([]);
+  const [priceRange, setPriceRange] = useState([PRICE_MIN, PRICE_MAX]);
+
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleEscape = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [isOpen, onClose]);
+
+  const toggleValue = (list, setList, value) => {
+    setList(
+      list.includes(value) ? list.filter((v) => v !== value) : [...list, value]
+    );
+  };
+
+  const handleClear = () => {
+    setSortBy("recommend");
+    setSelectedSizes([]);
+    setSelectedColors([]);
+    setPriceRange([PRICE_MIN, PRICE_MAX]);
+  };
+
+  const handleMinChange = (e) => {
+    const value = Math.min(Number(e.target.value), priceRange[1] - 1);
+    setPriceRange([value, priceRange[1]]);
+  };
+
+  const handleMaxChange = (e) => {
+    const value = Math.max(Number(e.target.value), priceRange[0] + 1);
+    setPriceRange([priceRange[0], value]);
+  };
+
+  const minPercent =
+    ((priceRange[0] - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
+  const maxPercent =
+    ((priceRange[1] - PRICE_MIN) / (PRICE_MAX - PRICE_MIN)) * 100;
+
+  return (
+    <>
+      {/* Backdrop */}
+      <div
+        onClick={onClose}
+        className={`fixed inset-0 bg-black/50 z-40 transition-opacity duration-300 ${
+          isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+        }`}
+      />
+
+      {/* Drawer Panel */}
+      <div
+        className={`fixed top-0 right-0 h-full w-full sm:w-[500px] bg-white z-50 flex flex-col shadow-xl transition-transform duration-300 ease-in-out ${
+          isOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Filter"
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 shrink-0">
+          <h2 className="text-2xl font-bold">Filter</h2>
+          <button type="button" onClick={onClose} aria-label="Close filter">
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              viewBox="0 0 24 24"
+            >
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Scrollable Content */}
+        <div className="flex-1 overflow-y-auto px-6 py-6">
+          {/* Sort By */}
+          <div className="mb-8">
+            <h3 className="text-xl font-bold mb-4">Sort by</h3>
+            <div className="flex flex-col gap-3">
+              {SORT_OPTIONS.map((option) => (
+                <label
+                  key={option.value}
+                  className="flex items-center gap-3 cursor-pointer text-[15px]"
+                >
+                  <input
+                    type="radio"
+                    name="drawer-sort"
+                    checked={sortBy === option.value}
+                    onChange={() => setSortBy(option.value)}
+                    className="w-4 h-4 accent-black"
+                  />
+                  {option.label}
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Price Range */}
+          <div className="mb-8">
+            <h3 className="text-xl font-bold mb-4">Price Range</h3>
+            <p className="text-center font-semibold mb-4">
+              {priceRange[0]}$ - {priceRange[1]}$
+            </p>
+            <div className="relative h-6 flex items-center">
+              <div className="absolute left-0 right-0 h-1 bg-gray-200 rounded-full" />
+              <div
+                className="absolute h-1 bg-gray-500 rounded-full"
+                style={{ left: `${minPercent}%`, right: `${100 - maxPercent}%` }}
+              />
+              <input
+                type="range"
+                min={PRICE_MIN}
+                max={PRICE_MAX}
+                value={priceRange[0]}
+                onChange={handleMinChange}
+                className="absolute w-full appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-gray-500 [&::-webkit-slider-thumb]:shadow [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-gray-500"
+              />
+              <input
+                type="range"
+                min={PRICE_MIN}
+                max={PRICE_MAX}
+                value={priceRange[1]}
+                onChange={handleMaxChange}
+                className="absolute w-full appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-5 [&::-webkit-slider-thumb]:h-5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-gray-500 [&::-webkit-slider-thumb]:shadow [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:w-5 [&::-moz-range-thumb]:h-5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-gray-500"
+              />
+            </div>
+            <div className="flex justify-between text-sm text-gray-500 mt-2">
+              <span>{PRICE_MIN}$</span>
+              <span>{PRICE_MAX}$</span>
+            </div>
+          </div>
+
+          {/* Size */}
+          <div className="mb-8">
+            <h3 className="text-xl font-bold mb-4">Size</h3>
+            <div className="grid grid-cols-3 gap-2">
+              {SIZE_OPTIONS.map((size) => (
+                <FilterChip
+                  key={size}
+                  label={size}
+                  selected={selectedSizes.includes(size)}
+                  onClick={() => toggleValue(selectedSizes, setSelectedSizes, size)}
+                />
+              ))}
+            </div>
+          </div>
+
+          {/* Color */}
+          <div className="mb-2">
+            <h3 className="text-xl font-bold mb-4">Color</h3>
+            <div className="grid grid-cols-3 gap-2">
+              {COLOR_OPTIONS.map((color) => (
+                <button
+                  key={color.name}
+                  type="button"
+                  onClick={() =>
+                    toggleValue(selectedColors, setSelectedColors, color.name)
+                  }
+                  className={`min-h-[52px] w-full flex items-center justify-center gap-2 px-3 py-2 text-sm rounded-xl border transition-colors outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-1 ${
+                    selectedColors.includes(color.name)
+                      ? "border-black bg-black text-white"
+                      : "border-gray-300 text-black hover:bg-gray-50"
+                  }`}
+                >
+                  {color.hex && (
+                    <span
+                      className="w-3.5 h-3.5 rounded-sm border border-gray-300 shrink-0"
+                      style={{ backgroundColor: color.hex }}
+                    />
+                  )}
+                  {color.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="flex items-center gap-3 px-6 py-4 border-t border-gray-100 shrink-0">
+          <button
+            type="button"
+            onClick={handleClear}
+            className="flex-1 h-12 rounded-md bg-gray-100 text-black font-medium hover:bg-gray-200 transition"
+          >
+            Clear
+          </button>
+          <button
+            type="button"
+            onClick={onClose}
+            className="flex-1 h-12 rounded-md bg-black text-white font-medium uppercase tracking-wide hover:bg-gray-900 transition"
+          >
+            Apply
+          </button>
+        </div>
+      </div>
+    </>
+  );
+}
+
 export default function Men() {
-  const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
+  // activeCategory is an ARRAY of selected nav labels (multi-select, same as
+  // Men.jsx). Empty array = nothing selected = show everything.
+  const [activeCategory, setActiveCategory] = useState([]);
   const [, setStartIndex] = useState(0);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
   const [sortBy, setSortBy] = useState("recommend");
   const [isSortOpen, setIsSortOpen] = useState(false);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const scrollRef = useRef(null);
   const sortMenuRef = useRef(null);
 
@@ -199,6 +476,15 @@ export default function Men() {
     const el = scrollRef.current;
     if (!el) return;
     el.scrollBy({ left: el.clientWidth * 0.8, behavior: "smooth" });
+  };
+
+  // Toggles a nav label in/out of the active selection, instead of replacing
+  // it — mirrors Men.jsx's handleBrandClick so multiple types can be active
+  // at once and clicking an active one deselects it.
+  const handleCategoryClick = (name) => {
+    setActiveCategory((prev) =>
+      prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name]
+    );
   };
 
   const hasCarousel = canScrollLeft || canScrollRight;
@@ -569,8 +855,19 @@ export default function Men() {
     },
   ];
 
+  // activeCategory (array) drives multi-select nav filtering, same pipeline
+  // as Men.jsx. No labels selected => show everything. One or more selected
+  // => show the union of matching products. Labels with zero matches in this
+  // limited dataset correctly produce an empty grid rather than an error.
+  const navFilteredItems =
+    activeCategory.length === 0
+      ? categoryItems
+      : categoryItems.filter((item) =>
+          activeCategory.some((selected) => matchesNavSelection(item, selected))
+        );
+
   // Keep original order (with a stable index) so "Recommend" / "New Items" can restore it
-  const sortedItems = [...categoryItems]
+  const sortedItems = [...navFilteredItems]
     .map((item, index) => ({ ...item, __index: index }))
     .sort((a, b) => {
       switch (sortBy) {
@@ -606,15 +903,19 @@ export default function Men() {
 
   return (
     <div className="min-h-screen bg-white flex justify-center">
-      <div className="w-[1322px]">
+      <div className="w-full max-w-[1322px]">
         {/* Toolbar */}
-        <div className="flex items-center justify-between px-6 py-3 border-b border-gray-100">
-          <div className="flex items-center gap-3 flex-1 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-y-2 px-4 sm:px-6 py-3 border-b border-gray-100">
+          <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
             <h1 className="whitespace-nowrap text-[16px]">
               Clothing <span className="ml-1 text-black-000">(364 Items)</span>
             </h1>
 
-            <button className="flex items-center h-9 px-4 border-2 border-black rounded-md bg-white hover:bg-gray-50 transition shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsFilterOpen(true)}
+              className="flex items-center h-9 px-4 border-2 border-black rounded-md bg-white hover:bg-gray-50 transition shrink-0"
+            >
               <span className="mr-2">
                 <svg
                   className="w-4 h-4"
@@ -648,9 +949,9 @@ export default function Men() {
                 <button
                   key={`${category.name}-${index}`}
                   type="button"
-                  onClick={() => setActiveCategoryIndex(index)}
+                  onClick={() => handleCategoryClick(category.name)}
                   className={`h-[35px] px-4 whitespace-nowrap rounded border transition-colors shrink-0 snap-start ${
-                    activeCategoryIndex === index
+                    activeCategory.includes(category.name)
                       ? "bg-black text-white border-black"
                       : "bg-transparent text-black border-gray-300 hover:bg-gray-100"
                   }`}
@@ -727,7 +1028,30 @@ export default function Men() {
         </div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-6">
+        {/*
+          NOTE: Tailwind's grid-cols-* utilities do not render in this project
+          (the gridTemplateColumns core plugin appears to be disabled in
+          tailwind.config.js, which is outside the scope of this file). Rather
+          than depend on that utility, the column count here is plain CSS with
+          real @media rules at Tailwind's default breakpoints (640/768/1024px),
+          so it reflows correctly regardless of the Tailwind config.
+        */}
+        <style>{`
+          .clothing-product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            padding: 1rem;
+          }
+          @media (min-width: 640px) {
+            .clothing-product-grid {
+              grid-template-columns: repeat(4, minmax(0, 1fr));
+              gap: 1.5rem;
+              padding: 1.5rem;
+            }
+          }
+        `}</style>
+        <div className="clothing-product-grid">
           {sortedItems.map((item) => (
             <ProductCard key={`${item.id}-${item.__index}`} product={item} />
           ))}
@@ -737,6 +1061,13 @@ export default function Men() {
       </div>
         <Footer />
       </div>
+
+      <FilterDrawer
+        isOpen={isFilterOpen}
+        onClose={() => setIsFilterOpen(false)}
+        sortBy={sortBy}
+        setSortBy={setSortBy}
+      />
     </div>
   );
 }

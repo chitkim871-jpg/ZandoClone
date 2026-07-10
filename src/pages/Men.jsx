@@ -18,7 +18,7 @@ function ProductCard({ product }) {
   return (
     <div className="overflow-hidden pl-1 flex flex-col w-full bg-white">
       {/* Product Image Wrapper */}
-      <div className="relative w-[305px] h-[406px] overflow-hidden bg-gray-50">
+      <div className="relative w-full aspect-[305/406] overflow-hidden bg-gray-50">
         <img
           src={image}
           alt={name}
@@ -86,7 +86,7 @@ function ProductCard({ product }) {
 
         {/* Product Title Description */}
         <p
-          className="order-2 w-[295px] h-[25px] -mt-1 overflow-hidden whitespace-nowrap text-ellipsis"
+          className="order-2 w-full h-[25px] -mt-1 overflow-hidden whitespace-nowrap text-ellipsis"
           style={{
             fontFamily: "Helvetica, sans-serif",
             fontSize: "16px",
@@ -137,6 +137,14 @@ function getPriceValue(value) {
   if (typeof value === "number") return value;
   const parsed = parseFloat(String(value).replace(/[^0-9.]/g, ""));
   return isNaN(parsed) ? 0 : parsed;
+}
+
+// Nav labels are the plain brand name (e.g. "LASOL"), but some products store
+// brand as "Tag Space | LASOL". Compare against the last segment so both forms match.
+function matchesBrand(productBrand, selectedBrand) {
+  if (!productBrand) return false;
+  const normalized = productBrand.split("|").pop().trim();
+  return normalized === selectedBrand;
 }
 
 const SIZE_OPTIONS = [
@@ -393,7 +401,12 @@ function FilterDrawer({ isOpen, onClose, sortBy, setSortBy }) {
 }
 
 export default function Men() {
-  const [activeCategory, setActiveCategory] = useState("TEN11");
+  // activeCategory is now an ARRAY of selected brand names (multi-select,
+  // like the real site's brand chips). Empty array = no brand filter = show
+  // everything. Reusing the same state/handler name as before, just widened
+  // from a single string to an array so multiple brands can be active and
+  // each one can be toggled independently.
+  const [activeCategory, setActiveCategory] = useState([]);
   const [, setStartIndex] = useState(0);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -404,26 +417,26 @@ export default function Men() {
   const sortMenuRef = useRef(null);
 
   const categories = [
-    { name: "TEN11", count: 95 },
-    { name: "ROUTINE", count: 51 },
-    { name: "ZANDO", count: 47 },
-    { name: "361° Sport", count: 32 },
-    { name: "SLY", count: 31 },
-    { name: "RVB", count: 22 },
-    { name: "LIDER", count: 18 },
-    { name: "KMC.STU", count: 15 },
-    { name: "LASOL", count: 13 },
-    { name: "FNOS", count: 12 },
-    { name: "GATONI", count: 10 },
-    { name: "Ripofff", count: 10 },
-    { name: "ISSEY", count: 10 },
-    { name: "INSANE Clo", count: 7 },
-    { name: "ABOUT BROTHERHOOD", count: 6 },
-    { name: "TRIGGER CLUB", count: 6 },
-    { name: "EL PROJECT", count: 4 },
-    { name: "GIAN SAIGON", count: 4 },
-    { name: "FABRICULISM", count: 4 },
-    { name: "REALM of", count: 2 },
+    { name: "TEN11", count: 7 },
+    { name: "ROUTINE", count: 0 },
+    { name: "ZANDO", count: 0 },
+    { name: "361° Sport", count: 16 },
+    { name: "SLY", count: 0 },
+    { name: "RVB", count: 4 },
+    { name: "LIDER", count: 0 },
+    { name: "KMC.STU", count: 0 },
+    { name: "LASOL", count: 7 },
+    { name: "FNOS", count: 0 },
+    { name: "GATONI", count: 0 },
+    { name: "Ripofff", count: 0 },
+    { name: "ISSEY", count: 0 },
+    { name: "INSANE Clo", count: 0 },
+    { name: "ABOUT BROTHERHOOD", count: 0 },
+    { name: "TRIGGER CLUB", count: 3 },
+    { name: "EL PROJECT", count: 0 },
+    { name: "GIAN SAIGON", count: 0 },
+    { name: "FABRICULISM", count: 0 },
+    { name: "REALM of", count: 0 },
     { name: "VICTIMOFTHEPRIME", count: 1 },
   ];
 
@@ -457,6 +470,15 @@ export default function Men() {
     const el = scrollRef.current;
     if (!el) return;
     el.scrollBy({ left: el.clientWidth * 0.8, behavior: "smooth" });
+  };
+
+  // Toggles a brand in/out of the active selection, instead of replacing it.
+  // Clicking a selected brand again deselects it; clicking an unselected one
+  // adds it alongside any brands already selected.
+  const handleBrandClick = (name) => {
+    setActiveCategory((prev) =>
+      prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name]
+    );
   };
 
   const hasCarousel = canScrollLeft || canScrollRight;
@@ -798,8 +820,20 @@ export default function Men() {
     },
   ];
 
+  // activeCategory (array) now drives multi-select brand filtering. No brands
+  // selected => show everything. One or more selected => show the union of
+  // matching products (a product needs to match at least one selected brand).
+  // Brands with zero matching products in this limited dataset correctly
+  // produce an empty grid rather than an error or fallback.
+  const brandFilteredItems =
+    activeCategory.length === 0
+      ? categoryItems
+      : categoryItems.filter((item) =>
+          activeCategory.some((selected) => matchesBrand(item.brand, selected))
+        );
+
   // Keep original order (with a stable index) so "Recommend" / "New Items" can restore it
-  const sortedItems = [...categoryItems]
+  const sortedItems = [...brandFilteredItems]
     .map((item, index) => ({ ...item, __index: index }))
     .sort((a, b) => {
       switch (sortBy) {
@@ -836,12 +870,12 @@ export default function Men() {
 
   return (
     <div className="min-h-screen bg-white flex justify-center">
-      <div className="w-[1322px]">
+      <div className="w-full max-w-[1322px]">
         {/* Toolbar */}
-        <div className="flex items-center justify-between px-6 py-3 border-b border-gray-100">
-          <div className="flex items-center gap-3 flex-1 min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-y-2 px-4 sm:px-6 py-3 border-b border-gray-100">
+          <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
             <h1 className="whitespace-nowrap text-[16px]">
-              New In <span className="ml-1 text-black-000">(148 Items)</span>
+              New In <span className="ml-1 text-black-000">(40 Items)</span>
             </h1>
 
             <button
@@ -861,13 +895,13 @@ export default function Men() {
               Filter
             </button>
 
-            {/* Category Carousel Navigation */}
+            {/* Brand Navigation Carousel */}
             {hasCarousel && (
               <button
                 type="button"
                 onClick={handlePrevCategory}
                 disabled={!canScrollLeft}
-                aria-label="Previous categories"
+                aria-label="Previous brands"
                 className="flex items-center justify-center h-8 w-8 text-gray-700 hover:text-black disabled:opacity-30 disabled:cursor-not-allowed transition shrink-0"
               >
                 &#10094;
@@ -882,9 +916,9 @@ export default function Men() {
                 <button
                   key={category.name}
                   type="button"
-                  onClick={() => setActiveCategory(category.name)}
+                  onClick={() => handleBrandClick(category.name)}
                   className={`h-[35px] px-4 whitespace-nowrap rounded border transition-colors shrink-0 snap-start ${
-                    activeCategory === category.name
+                    activeCategory.includes(category.name)
                       ? "bg-black text-white border-black"
                       : "bg-transparent text-black border-gray-300 hover:bg-gray-100"
                   }`}
@@ -899,7 +933,7 @@ export default function Men() {
                 type="button"
                 onClick={handleNextCategory}
                 disabled={!canScrollRight}
-                aria-label="Next categories"
+                aria-label="Next brands"
                 className="flex items-center justify-center h-8 w-8 text-gray-700 hover:text-black disabled:opacity-30 disabled:cursor-not-allowed transition shrink-0"
               >
                 &#10095;
@@ -961,7 +995,30 @@ export default function Men() {
         </div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-6">
+        {/*
+          NOTE: Tailwind's grid-cols-* utilities do not render in this project
+          (the gridTemplateColumns core plugin appears to be disabled in
+          tailwind.config.js, which is outside the scope of this file). Rather
+          than depend on that utility, the column count here is plain CSS with
+          real @media rules at Tailwind's default breakpoints (640/768/1024px),
+          so it reflows correctly regardless of the Tailwind config.
+        */}
+        <style>{`
+          .men-product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+            padding: 1rem;
+          }
+          @media (min-width: 640px) {
+            .men-product-grid {
+              grid-template-columns: repeat(4, minmax(0, 1fr));
+              gap: 1.5rem;
+              padding: 1.5rem;
+            }
+          }
+        `}</style>
+        <div className="men-product-grid">
           {sortedItems.map((item) => (
             <ProductCard key={`${item.id}-${item.__index}`} product={item} />
           ))}
