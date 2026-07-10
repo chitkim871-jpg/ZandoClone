@@ -101,7 +101,7 @@ export default function Navbar() {
 
                 {/* Clothing */}
                 <div>
-                  <h3 className="font-bold mb-4">Clothing</h3>
+                  <h3 className="font-bold mb-4"><Link to="/womenclothing">Clothing</Link></h3>
                   <ul className="space-y-2 text-gray-600">
                     <li>All</li>
                     <li>Tops</li>
@@ -489,7 +489,7 @@ export default function Navbar() {
 
           <Link to="/favorites">
             {/* <FaHeart className="text-xl hover:text-gray-600" /> */}
-            <span class="material-symbols-outlined">
+            <span className="material-symbols-outlined">
               favorite
             </span>
           </Link>
@@ -539,7 +539,7 @@ export default function Navbar() {
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b shrink-0 ">
           <h2 className="text-xl font-bold flex items-center gap-2">
-            <span classname="text-base">
+            <span className="text-base">
               Notifications
             </span>
           </h2>
@@ -624,7 +624,7 @@ export default function Navbar() {
           <button onClick={() => setOpenshopping(false)}>
             ✕
           </button>
-          <span class="material-symbols-outlined">
+          <span className="material-symbols-outlined">
             favorite
           </span>
         </div>
