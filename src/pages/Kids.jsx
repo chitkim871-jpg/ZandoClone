@@ -122,13 +122,9 @@ export default function Kids() {
   const [sortOption, setSortOption] = useState("Recommend");
   // Price Range States
   const [minPrice, setMinPrice] = useState(2);
-  const [maxPrice, setMaxPrice] = useState(30);
+  const [maxPrice, setMaxPrice] = useState(35);
   const minLimit = 2;
-  const maxLimit = 30;
-
-  const categories = [
-    "Clothing", "Shoes", "Accessories"
-  ];
+  const maxLimit = 35;
 
   const sortOptions = [
     "Recommend",
@@ -138,14 +134,6 @@ export default function Kids() {
     "Discount (High First)",
     "Discount (Low First)"
   ];
-
-  // const scroll = (direction) => {
-  //   if (!scrollRef.current) return;
-  //   scrollRef.current.scrollBy({
-  //     left: direction === "left" ? -200 : 200,
-  //     behavior: "smooth",
-  //   });
-  // };
 
   // All Products - Your original data
   const categoryItems = [
@@ -604,7 +592,7 @@ export default function Kids() {
       discount: 30,
       brand: "361°Sport",
       colors: ["#000000", "#800080"],
-      category: "Accessories"
+      category: "Clothing"
     },
     {
       id: 46,
@@ -614,7 +602,7 @@ export default function Kids() {
       originalPrice: "US $9.9",
       discount: 30,
       brand: "361°Sport",
-      category: "Shoes"
+      category: "Accessories"
     },
     {
       id: 47,
@@ -755,14 +743,42 @@ export default function Kids() {
     },
     {
       id: 60,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-05/53142511001%20replace/2-cr-450x672.jpg",
-      name: "Kids Sleeves Tank Top",
-      price: "US $12.76",
-      originalPrice: "US $15.95",
-      discount: 40,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-04/5582507121/AV8A8835-cr-450x672.jpg",
+      name: "Multi Pocket School Backpack",
+      price: "US $34.71",
+      originalPrice: "US $49.59",
+      discount: 30,
       brand: "361°Sport",
-      category: "Clothing"
+      colors: ["#0000FF", "#800080"],
+      category: "Accessories"
     },
+    {
+      id: 61,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-04/5582507122/AV8A8825-cr-450x672.jpg",
+      name: "Multi Pocket School Backpack",
+      price: "US $25.17",
+      originalPrice: "US $35.95",
+      discount: 30,
+      brand: "361°Sport",
+      category: "Accessories"
+    },
+  ];
+
+  // Calculate category counts dynamically
+  const getCategoryCount = (categoryName) => {
+    const count = categoryItems.filter(item => {
+      const itemCategory = item.category ? item.category.toLowerCase() : "";
+      const searchCategory = categoryName.toLowerCase().trim();
+      return itemCategory === searchCategory;
+    }).length;
+    return count;
+  };
+
+  // Get categories with dynamic counts
+  const categories = [
+    `Clothing(${getCategoryCount("Clothing")})`,
+    `Shoes(${getCategoryCount("Shoes")})`,
+    `Accessories(${getCategoryCount("Accessories")})`
   ];
 
   // Helper to extract pure float values from currency strings
@@ -800,22 +816,69 @@ export default function Kids() {
     }
   };
 
-  // Match items against all current selected category brand filters
+  // Match items against all current selected category filters
   const matchesFilter = (product) => {
     // Price range filter
     const price = cleanPriceValue(product.price);
     if (price < minPrice || price > maxPrice) return false;
 
-    // Category filter
+    // Category filter - if no categories selected, show all
     if (selectedCategories.length === 0) return true;
+
     return selectedCategories.some((cat) => {
       const productCategory = product.category ? product.category.toLowerCase() : "";
-      return productCategory.includes(cat.toLowerCase());
+
+      // Extract the category name without the count
+      const targetCategory = cat.toLowerCase().replace(/\(\d+\)/, "").trim();
+
+      // For Shoes, also match "shoe" (singular)
+      if (targetCategory === "shoes") {
+        return productCategory === "shoes" || productCategory === "shoe";
+      }
+
+      // For Clothing, match exactly "clothing"
+      if (targetCategory === "clothing") {
+        return productCategory === "clothing";
+      }
+
+      // For Accessories, match exactly "accessories" or "accessory"
+      if (targetCategory === "accessories") {
+        return productCategory === "accessories" || productCategory === "accessory";
+      }
+
+      // Default exact match
+      return productCategory === targetCategory;
     });
   };
 
   // Filter lists first, then run sort mutations
   const filteredItems = applySorting(categoryItems.filter(matchesFilter));
+
+  // Size options
+  const sizeOptions = [
+    "22", "23", "24", "25", "26", "27", "28", "29", "30",
+    "31", "32", "33", "34", "35", "36", "37", "38", "39",
+    "100", "110", "120", "130", "140", "150", "160",
+    "Free size",
+    "2-3Y", "3-4Y", "4-5Y", "5-6Y", "6-7Y", "7-8Y", "8-9Y", "9-10Y",
+    "10-11Y", "11-12Y", "12-13Y", "13-14Y", "14-15Y", "21"
+  ];
+
+  // Color options with hex values
+  const colorOptions = [
+    { name: "Black", hex: "#000000" },
+    { name: "Blue", hex: "#0000FF" },
+    { name: "Brown", hex: "#A52A2A" },
+    { name: "Cream", hex: "#FFFAF0" },
+    { name: "Gray", hex: "#CCCCCC" },
+    { name: "Green", hex: "#008000" },
+    { name: "Orange", hex: "#FFA500" },
+    { name: "Pink", hex: "#FFC0CB" },
+    { name: "Purple", hex: "#800080" },
+    { name: "Red", hex: "#FF0000" },
+    { name: "White", hex: "#FFFFFF" },
+    { name: "Yellow", hex: "#FFFF00" }
+  ];
 
   return (
     <>
@@ -844,18 +907,21 @@ export default function Kids() {
 
           {/* Products categories horizontal scroll */}
           <div className="flex flex-1 items-center overflow-hidden">
-            <button onClick={() => scroll("left")} className="mr-2 flex h-11 w-8 items-center justify-center hover:text-black transition-colors">
-              <ChevronLeft size={25} />
-            </button>
-            <div ref={scrollRef} className="flex items-center gap-2 flex-1 overflow-x-auto scroll-smooth" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
+
+            <div
+              ref={scrollRef}
+              className="flex items-center gap-2 flex-1 overflow-x-auto scroll-smooth"
+              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+            >
               {categories.map((cat) => {
                 const isSelected = selectedCategories.includes(cat);
+
                 return (
                   <button
                     key={cat}
                     onClick={() => handleCategoryClick(cat)}
                     className={`flex items-center justify-center h-11 px-4 whitespace-nowrap rounded-md text-[16px] font-normal leading-[25.144px] tracking-normal normal-case transition-all flex-shrink-0 border
-                      ${isSelected
+            ${isSelected
                         ? "bg-black text-white"
                         : "border-gray-200 bg-white text-black hover:border-black hover:bg-gray-50"
                       }`}
@@ -865,9 +931,7 @@ export default function Kids() {
                 );
               })}
             </div>
-            <button onClick={() => scroll("right")} className="ml-2 flex h-11 w-8 items-center justify-center hover:text-black transition-colors">
-              <ChevronRight size={25} />
-            </button>
+
           </div>
 
           {/* Sort By Trigger Button Area */}
@@ -983,7 +1047,6 @@ export default function Kids() {
                   ${minPrice} - ${maxPrice}
                 </div>
 
-                {/* 1. Added "group" to the container so children can listen for its hover state */}
                 <div className="relative w-full h-6 flex items-center group cursor-pointer">
 
                   {/* Visual Track Line background - now turns black on hover using group-hover */}
@@ -1034,9 +1097,12 @@ export default function Kids() {
               {/* Sizes Block Grid configuration */}
               <div className="">
                 <h3 className="font-semibold text-black text-[26px] mb-3">Size</h3>
-                <div className="font-normal grid grid-cols-3 w-[141] h-[40] gap-1 text-center text-[16px]">
-                  {["2T", "3T", "4T", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "XS", "S", "M", "L", "XL"].map((size) => (
-                    <div key={size} className="border border-gray-200 py-2 rounded hover:border-black cursor-pointer transition-colors bg-white text-black">
+                <div className="font-normal grid grid-cols-4 gap-2 text-center text-[16px]">
+                  {sizeOptions.map((size) => (
+                    <div
+                      key={size}
+                      className="border border-gray-200 py-2 px-1 rounded hover:border-black cursor-pointer transition-colors bg-white text-black text-sm"
+                    >
                       {size}
                     </div>
                   ))}
@@ -1047,33 +1113,15 @@ export default function Kids() {
               <div className="pt-4">
                 <h3 className="font-semibold text-black text-[26px] mb-4">Color</h3>
 
-                {/* Changed grid columns to 2 to perfectly accommodate larger text/sizes without squishing */}
                 <div className="grid grid-cols-3 gap-3 text-[16px]">
-                  {[
-                    { name: "Black", hex: "#000000" },
-                    { name: "Blue", hex: "#0000FF" },
-                    { name: "Brown", hex: "#A52A2A" },
-                    { name: "Cream", hex: "#FFFAF0" },
-                    { name: "Gray", hex: "#CCCCCC" },
-                    { name: "Green", hex: "#008000" },
-                    { name: "Pink", hex: "#FF00FF" },
-                    { name: "Printed", hex: "#linear-gradient" },
-                    { name: "Red", hex: "#FF0000" },
-                    { name: "White", hex: "#FFFFFF" },
-                    { name: "Yellow", hex: "#FFFF00" }
-                  ].map((color) => (
+                  {colorOptions.map((color) => (
                     <div
                       key={color.name}
                       className="flex items-center gap-3 border border-gray-200 p-3 rounded cursor-pointer hover:border-black transition-colors bg-white font-medium"
                     >
-                      {/* Increased color swatch from w-3 h-3 to w-6 h-6 */}
                       <span
                         className="w-4 h-4 border border-gray-300 flex-shrink-0 rounded-none"
-                        style={{
-                          background: color.hex.includes("linear")
-                            ? "repeating-linear-gradient(45deg, #000, #000 3px, #fff 3px, #fff 6px)"
-                            : color.hex
-                        }}
+                        style={{ backgroundColor: color.hex }}
                       />
                       <span className="text-black">{color.name}</span>
                     </div>

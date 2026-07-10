@@ -115,37 +115,17 @@ function CategoryCard({ product }) {
 export default function Girl() {
   const scrollRef = useRef(null);
 
-  // Interaction States (Changed selectedCategory to an Array for Multi-selection)
+  // Interaction States
   const [selectedCategories, setSelectedCategories] = useState([]);
+  const [selectedBrands, setSelectedBrands] = useState([]);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [sortOption, setSortOption] = useState("Recommend");
   // Price Range States
   const [minPrice, setMinPrice] = useState(1);
-  const [maxPrice, setMaxPrice] = useState(23);
+  const [maxPrice, setMaxPrice] = useState(38);
   const minLimit = 1;
-  const maxLimit = 23;
-
-  const categories = [
-    "Clothing", "Shoes", "Accessories"
-  ];
-
-  const sortOptions = [
-    "Recommend",
-    "New items",
-    "Price (High First)",
-    "Price (Low First)",
-    "Discount (High First)",
-    "Discount (Low First)"
-  ];
-
-  const scroll = (direction) => {
-    if (!scrollRef.current) return;
-    scrollRef.current.scrollBy({
-      left: direction === "left" ? -200 : 200,
-      behavior: "smooth",
-    });
-  };
+  const maxLimit = 38;
 
   // All Products - Your original data with category added
   const categoryItems = [
@@ -658,9 +638,8 @@ export default function Girl() {
     },
     {
       id: 51,
-      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-04/5582507120%20Replace/AV8A8806-cr-450x672.jpg",
-      name: "Baseball Cap",
-      price: "US $6.97",
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-04/53112511017/STU_6156.jpg",
+      price: "US $25.46",
       originalPrice: "US $9.95",
       discount: 30,
       brand: "361°Sport",
@@ -756,6 +735,46 @@ export default function Girl() {
       brand: "ZANDO",
       category: "Clothing"
     },
+    {
+      id: 61,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-02/14225111472/TAKK8647-cr-450x672.jpg",
+      name: "Floral Mini Dress",
+      price: "US $8.81",
+      originalPrice: "US $12.59",
+      discount: 30,
+      brand: "ZANDO",
+      category: "Dresses"
+    },
+    {
+      id: 62,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-02/14225101447/TAKK7833.jpg",
+      name: "Mini Cheongsam Dress",
+      price: "US $10.47",
+      originalPrice: "US $14.95",
+      discount: 30,
+      brand: "ZANDO",
+      category: "Dresses"
+    },
+    {
+      id: 63,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2025-08/1422503867/ZANDOKID11.08.20255420-cr-450x672.jpg",
+      name: "Mini Bubble Dress",
+      price: "US $6.30",
+      originalPrice: "US $12.59",
+      discount: 50,
+      brand: "ZANDO",
+      category: "Dresses"
+    },
+    {
+      id: 64,
+      image: "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-03/14225111469/H7_06733-cr-450x672.jpg",
+      name: "Floral Dress",
+      price: "US $5.04",
+      originalPrice: "US $12.59",
+      discount: 60,
+      brand: "ZANDO",
+      category: "Dresses"
+    },
   ];
 
   // Helper to clean category titles
@@ -780,6 +799,15 @@ export default function Girl() {
     }
   };
 
+  // Toggles item within selected brands array
+  const handleBrandClick = (brand) => {
+    if (selectedBrands.includes(brand)) {
+      setSelectedBrands(selectedBrands.filter((item) => item !== brand));
+    } else {
+      setSelectedBrands([...selectedBrands, brand]);
+    }
+  };
+
   // Sorting Handler Logic
   const applySorting = (itemsList) => {
     const sorted = [...itemsList];
@@ -799,23 +827,127 @@ export default function Girl() {
     }
   };
 
+  // Calculate category counts
+  const getCategoryCount = (categoryName) => {
+    const count = categoryItems.filter(item => {
+      const itemCategory = item.category ? item.category.toLowerCase() : "";
+      const searchCategory = categoryName.toLowerCase().trim();
+      return itemCategory === searchCategory;
+    }).length;
+    return count;
+  };
+
+  // Calculate brand counts
+  const getBrandCount = (brandName) => {
+    const count = categoryItems.filter(item => {
+      const itemBrand = item.brand ? item.brand.toLowerCase() : "";
+      const searchBrand = brandName.toLowerCase().trim();
+      return itemBrand === searchBrand;
+    }).length;
+    return count;
+  };
+
+  // Get categories with counts
+  const categories = [
+    `Clothing(${getCategoryCount("Clothing")})`,
+    `Shoes(${getCategoryCount("Shoes")})`,
+    `Dresses(${getCategoryCount("Dresses")})`,
+    `Accessories(${getCategoryCount("Accessories")})`
+  ];
+
+  // Get brands with counts
+  const brands = [
+    `ZANDO(${getBrandCount("ZANDO")})`,
+    `361°Sport(${getBrandCount("361°Sport")})`
+  ];
+
+  const sortOptions = [
+    "Recommend",
+    "New items",
+    "Price (High First)",
+    "Price (Low First)",
+    "Discount (High First)",
+    "Discount (Low First)"
+  ];
+
+  const scroll = (direction) => {
+    if (!scrollRef.current) return;
+    scrollRef.current.scrollBy({
+      left: direction === "left" ? -200 : 200,
+      behavior: "smooth",
+    });
+  };
+
   // Match items against all current selected category filters
   const matchesFilter = (product) => {
-    // Price range filter
     const price = cleanPriceValue(product.price);
+
+    // Price range filter
     if (price < minPrice || price > maxPrice) return false;
 
     // Category filter
-    if (selectedCategories.length === 0) return true;
-    return selectedCategories.some((cat) => {
-      const productCategory = product.category ? product.category.toLowerCase() : "";
-      const targetCategory = getBrandFromCategory(cat);
-      return productCategory.includes(targetCategory);
-    });
+    if (selectedCategories.length > 0) {
+      const categoryMatch = selectedCategories.some((cat) => {
+        const productCategory = product.category ? product.category.toLowerCase() : "";
+        const targetCategory = cat.toLowerCase().replace(/\(\d+\)/, "").trim();
+
+        if (targetCategory === "shoes") {
+          return productCategory === "shoes" || productCategory === "shoe";
+        }
+        if (targetCategory === "clothing") {
+          return productCategory === "clothing";
+        }
+        if (targetCategory === "dresses") {
+          return productCategory === "dresses" || productCategory === "dress";
+        }
+        if (targetCategory === "accessories") {
+          return productCategory === "accessories" || productCategory === "accessory";
+        }
+        return productCategory === targetCategory;
+      });
+      if (!categoryMatch) return false;
+    }
+
+    // Brand filter
+    if (selectedBrands.length > 0) {
+      const brandMatch = selectedBrands.some((brand) => {
+        const productBrand = product.brand ? product.brand.toLowerCase() : "";
+        const targetBrand = brand.toLowerCase().replace(/\(\d+\)/, "").trim();
+        return productBrand === targetBrand;
+      });
+      if (!brandMatch) return false;
+    }
+
+    return true;
   };
 
   // Filter lists first, then run sort mutations
   const filteredItems = applySorting(categoryItems.filter(matchesFilter));
+
+  // Size options
+  const sizeOptions = [
+    "22", "23", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38",
+    "130", "140", "150", "160",
+    "3-4", "Free size",
+    "2-3Y", "3-4Y", "4-5Y", "5-6Y", "6-7Y", "7-8Y", "8-10Y", "8-9Y", "9-10Y",
+    "10-11Y", "10-12Y", "11-12Y", "12-13Y", "14-15Y", "21"
+  ];
+
+  // Color options
+  const colorOptions = [
+    { name: "Black", hex: "#000000" },
+    { name: "Blue", hex: "#0000FF" },
+    { name: "Brown", hex: "#A52A2A" },
+    { name: "Cream", hex: "#FFFAF0" },
+    { name: "Gray", hex: "#CCCCCC" },
+    { name: "Green", hex: "#008000" },
+    { name: "Pink", hex: "#FFC0CB" },
+    { name: "Printed", hex: "#linear-gradient" },
+    { name: "Purple", hex: "#800080" },
+    { name: "Red", hex: "#FF0000" },
+    { name: "White", hex: "#FFFFFF" },
+    { name: "Yellow", hex: "#FFFF00" }
+  ];
 
   return (
     <>
@@ -839,23 +971,26 @@ export default function Girl() {
             </svg>
             <span className="text-[16px] font-medium text-black leading-[25.144px]">
               Filter
-            </span> 
+            </span>
           </button>
 
           {/* Products categories horizontal scroll */}
           <div className="flex flex-1 items-center overflow-hidden">
-            <button onClick={() => scroll("left")} className="mr-2 flex h-11 w-8 items-center justify-center hover:text-black transition-colors">
-              <ChevronLeft size={25} />
-            </button>
-            <div ref={scrollRef} className="flex items-center gap-2 flex-1 overflow-x-auto scroll-smooth" style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}>
+
+            <div
+              ref={scrollRef}
+              className="flex items-center gap-2 flex-1 overflow-x-auto scroll-smooth"
+              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+            >
               {categories.map((cat) => {
                 const isSelected = selectedCategories.includes(cat);
+
                 return (
                   <button
                     key={cat}
                     onClick={() => handleCategoryClick(cat)}
                     className={`flex items-center justify-center h-11 px-4 whitespace-nowrap rounded-md text-[16px] font-normal leading-[25.144px] tracking-normal normal-case transition-all flex-shrink-0 border
-                      ${isSelected
+            ${isSelected
                         ? "bg-black text-white"
                         : "border-gray-200 bg-white text-black hover:border-black hover:bg-gray-50"
                       }`}
@@ -865,9 +1000,8 @@ export default function Girl() {
                 );
               })}
             </div>
-            
-          </div>
 
+          </div>
           {/* Sort By Trigger Button Area */}
           <div className="relative">
             <button
@@ -955,6 +1089,7 @@ export default function Girl() {
 
             <div className="flex-1 overflow-y-auto p-10 space-y-5 text-[16px]">
 
+              {/* Sort by Section */}
               <div>
                 <h3 className="font-semibold text-black text-[26px] mb-4">Sort by</h3>
                 <div className="space-y-1">
@@ -972,6 +1107,27 @@ export default function Girl() {
                 </div>
               </div>
 
+              {/* Brand Section */}
+              <div>
+                <h3 className="font-semibold text-black text-[26px] mb-4">Brand</h3>
+                <div className="space-y-1">
+                  {brands.map((brand) => {
+                    const isSelected = selectedBrands.includes(brand);
+                    return (
+                      <label key={brand} className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={isSelected}
+                          onChange={() => handleBrandClick(brand)}
+                          className="accent-black w-4 h-4"
+                        />
+                        <span>{brand}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Interactive Price filter */}
               <div className="relative">
                 <h3 className="font-semibold text-black text-[26px] mb-2">Price Range</h3>
@@ -983,7 +1139,7 @@ export default function Girl() {
 
                 <div className="relative w-full h-6 flex items-center group cursor-pointer">
 
-                  {/* Visual Track Line background - now turns black on hover using group-hover */}
+                  {/* Visual Track Line background */}
                   <div className="absolute left-0 right-0 top-1/2 bg-gray-100 group-hover:bg-black h-[3px] rounded pointer-events-none transition-colors duration-200" />
 
                   {/* Dynamic Active Bar between the two inputs */}
@@ -1031,9 +1187,12 @@ export default function Girl() {
               {/* Sizes Block Grid configuration */}
               <div className="">
                 <h3 className="font-semibold text-black text-[26px] mb-3">Size</h3>
-                <div className="font-normal grid grid-cols-3 w-[141] h-[40] gap-1 text-center text-[16px]">
-                  {["2T", "3T", "4T", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "XS", "S", "M", "L", "XL"].map((size) => (
-                    <div key={size} className="border border-gray-200 py-2 rounded hover:border-black cursor-pointer transition-colors bg-white text-black">
+                <div className="font-normal grid grid-cols-4 gap-2 text-center text-[14px]">
+                  {sizeOptions.map((size) => (
+                    <div
+                      key={size}
+                      className="border border-gray-200 py-2 px-1 rounded hover:border-black cursor-pointer transition-colors bg-white text-black"
+                    >
                       {size}
                     </div>
                   ))}
@@ -1045,19 +1204,7 @@ export default function Girl() {
                 <h3 className="font-semibold text-black text-[26px] mb-4">Color</h3>
 
                 <div className="grid grid-cols-3 gap-3 text-[16px]">
-                  {[
-                    { name: "Black", hex: "#000000" },
-                    { name: "Blue", hex: "#0000FF" },
-                    { name: "Brown", hex: "#A52A2A" },
-                    { name: "Cream", hex: "#FFFAF0" },
-                    { name: "Gray", hex: "#CCCCCC" },
-                    { name: "Green", hex: "#008000" },
-                    { name: "Pink", hex: "#FF00FF" },
-                    { name: "Printed", hex: "#linear-gradient" },
-                    { name: "Red", hex: "#FF0000" },
-                    { name: "White", hex: "#FFFFFF" },
-                    { name: "Yellow", hex: "#FFFF00" }
-                  ].map((color) => (
+                  {colorOptions.map((color) => (
                     <div
                       key={color.name}
                       className="flex items-center gap-3 border border-gray-200 p-3 rounded cursor-pointer hover:border-black transition-colors bg-white font-medium"
@@ -1083,6 +1230,7 @@ export default function Girl() {
               <button
                 onClick={() => {
                   setSelectedCategories([]);
+                  setSelectedBrands([]);
                   setSortOption("Recommend");
                   setMinPrice(minLimit);
                   setMaxPrice(maxLimit);
