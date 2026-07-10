@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Footer from "../components/Footer";
 
@@ -8,30 +8,30 @@ function CategoryCard({ product }) {
   const hasDiscount = discount && discount > 0;
 
   return (
-    <div className="overflow-hidden pl-1 flex flex-col w-full bg-white">
-      {/* Product Image Wrapper */}
-      <div className="relative w-[305px] h-[406px] overflow-hidden bg-gray-50">
+    <div className="overflow-hidden flex flex-col w-full bg-white">
+      {/* Product Image Wrapper - Made responsive */}
+      <div className="relative w-full aspect-[305/406] overflow-hidden bg-gray-50 cursor-pointer">
         <img
           src={image}
           alt={name}
-          className="w-full h-full object-cover transition-transform duration-300"
+          className="w-full h-full object-cover transition-transform duration-300 cursor-pointer"
         />
 
         {hasDiscount && (
-          <div className="absolute top-2 left-2 bg-[#da292e] text-white px-3 py-1 rounded text-[16px]">
+          <div className="absolute top-2 left-2 bg-[#da292e] text-white px-2 py-1 rounded text-sm md:text-base">
             -{discount}%
           </div>
         )}
 
-        {/* Rotated Brand Tag */}
+        {/* Rotated Brand Tag - Made responsive with better positioning */}
         <div
-          className="absolute right-5 bottom-5 flex items-end select-none"
+          className="absolute right-2 md:right-5 bottom-2 md:bottom-5 flex items-end select-none"
           style={{
             writingMode: 'vertical-rl',
             transform: 'rotate(180deg)'
           }}
         >
-          <span className="text-[16px] font-normal tracking-widest text-black whitespace-nowrap">
+          <span className="text-xs md:text-base font-normal tracking-widest text-black whitespace-nowrap">
             {brand || "ZANDO"}
           </span>
         </div>
@@ -41,11 +41,11 @@ function CategoryCard({ product }) {
       <div className="py-2 px-1 flex flex-col gap-1">
         {/* Price and Heart Layout */}
         <div className="flex items-center justify-between order-1">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <span
               className={`
               font-[Helvetica,sans-serif]
-              text-[17px]
+              text-sm md:text-[17px]
               font-[700]
               font-semibold
               leading-[26.7155px]
@@ -57,14 +57,14 @@ function CategoryCard({ product }) {
               ${typeof price === 'number' ? price.toFixed(2) : price}
             </span>
             {originalPrice && (
-              <span className="text-[17px] text-gray-600 line-through">
+              <span className="text-xs md:text-[17px] text-gray-600 line-through">
                 ${typeof originalPrice === 'number' ? originalPrice.toFixed(2) : originalPrice}
               </span>
             )}
           </div>
           <button className="cursor-pointer">
             <span
-              className="material-symbols-outlined text-lg leading-none"
+              className="material-symbols-outlined text-base md:text-lg leading-none"
               style={{ color: "rgba(0, 0, 0, 0.85)" }}
             >
               favorite
@@ -74,10 +74,9 @@ function CategoryCard({ product }) {
 
         {/* Product Title */}
         <p
-          className="order-2 w-[295px] h-[25px] -mt-1 overflow-hidden whitespace-nowrap text-ellipsis"
+          className="order-2 w-full max-w-[295px] h-6 overflow-hidden whitespace-nowrap text-ellipsis text-sm md:text-[16px]"
           style={{
             fontFamily: "Helvetica, sans-serif",
-            fontSize: "16px",
             fontWeight: 400,
             lineHeight: "25.144px",
             fontStyle: "normal",
@@ -90,16 +89,16 @@ function CategoryCard({ product }) {
 
         {/* Color Swatch Options */}
         {colors && colors.length > 0 && (
-          <div className="flex items-center gap-1.5 mt-1 order-3">
+          <div className="flex items-center gap-1.5 mt-1 order-3 flex-wrap">
             {colors.map((color, index) => (
               <span
                 key={index}
-                className="w-3.5 h-3.5 rounded-sm border border-gray-300 inline-block shadow-sm"
+                className="w-3 h-3 md:w-3.5 md:h-3.5 border border-gray-300 inline-block shadow-sm"
                 style={{ backgroundColor: color }}
               />
             ))}
             {id === 1 && (
-              <span className="text-[15px] text-gray-500 font-normal leading-none pl-0.5 select-none">
+              <span className="text-xs md:text-[15px] text-gray-500 font-normal leading-none pl-0.5 select-none">
                 +
               </span>
             )}
@@ -114,16 +113,28 @@ export default function ZHome() {
   const scrollRef = useRef(null);
 
   // State Management
-  const [selectedCategories, setSelectedCategories] = useState([]);
+  const [selectedCategories, setSelectedCategories] = useState([]); // For category buttons (AFFECTS OUTSIDE)
+  const [filterCategories, setFilterCategories] = useState([]); // For filter drawer selections (UI ONLY)
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isSortOpen, setIsSortOpen] = useState(false);
-  const [sortOption, setSortOption] = useState("Recommend");
-  const [minPrice, setMinPrice] = useState(0);
-  const [maxPrice, setMaxPrice] = useState(50);
-  const minLimit = 0;
-  const maxLimit = 50;
+  const [sortOption, setSortOption] = useState("Discount (High First)");
+  const [filterSortOption, setFilterSortOption] = useState("Discount (High First)"); // Separate state for filter drawer
+  const [minPrice, setMinPrice] = useState(3);
+  const [maxPrice, setMaxPrice] = useState(54);
+  const [isNavVisible, setIsNavVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  
+  // State for size, color, and brand toggles inside the Drawer (UI ONLY)
+  const [selectedOptions, setSelectedOptions] = useState({
+    sizes: [],
+    colors: [],
+    brand: false // Toggle for ZANDO HOME (72) box
+  });
 
-  // Your product data with diversified prices and ZANDO HOME brand
+  const minLimit = 3;
+  const maxLimit = 54;
+
+  // Your product data
   const categoryItems = [
     {
       "id": 1,
@@ -221,7 +232,7 @@ export default function ZHome() {
       "price": 8.99,
       "discount": 0,
       "brand": "ZANDO HOME",
-      "productType": "Mattress"
+      "productType": "Cushions"
     },
     {
       "id": 11,
@@ -253,7 +264,7 @@ export default function ZHome() {
       "discount": 0,
       "brand": "ZANDO HOME",
       "colors": ["pink", "black"],
-      "productType": "Mattress"
+      "productType": "Cushions"
     },
     {
       "id": 14,
@@ -262,7 +273,7 @@ export default function ZHome() {
       "price": 9.99,
       "discount": 0,
       "brand": "ZANDO HOME",
-      "productType": "Pillow Case"
+      "productType": "Pillow"
     },
     {
       "id": 15,
@@ -272,12 +283,12 @@ export default function ZHome() {
       "originalPrice": 19.99,
       "discount": 20,
       "brand": "ZANDO HOME",
-      "productType": "Pillow Case"
+      "productType": "Pillow"
     },
     {
       "id": 16,
       "image": "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/15225071092/image_2026-05-24_17-55-21-cr-450x672.jpg",
-      "name": "Textured Fleece Blanket ( One Blanket)",
+      "name": "Textured Fleece Blanket (One Blanket)",
       "price": 27.99,
       "originalPrice": 34.99,
       "discount": 20,
@@ -326,7 +337,7 @@ export default function ZHome() {
       "discount": 15,
       "brand": "ZANDO HOME",
       "colors": ["#FF6B6B", "#4ECDC4", "#45B7D1", "#96CEB4", "#FFEAA7"],
-      "productType": "Mattress"
+      "productType": "Cushions"
     },
     {
       "id": 21,
@@ -433,7 +444,7 @@ export default function ZHome() {
       "discount": 0,
       "brand": "ZANDO HOME",
       "colors": ["#FF6B6B", "#4ECDC4", "#45B7D1"],
-      "productType": "Mattress"
+      "productType": "Cushions"
     },
     {
       "id": 31,
@@ -443,7 +454,7 @@ export default function ZHome() {
       "discount": 0,
       "brand": "ZANDO HOME",
       "colors": ["pink", "black"],
-      "productType": "Mattress"
+      "productType": "Cushions"
     },
     {
       "id": 32,
@@ -453,7 +464,7 @@ export default function ZHome() {
       "discount": 0,
       "brand": "ZANDO HOME",
       "colors": ["pink", "black"],
-      "productType": "Mattress"
+      "productType": "Cushions"
     },
     {
       "id": 33,
@@ -474,7 +485,7 @@ export default function ZHome() {
       "discount": 0,
       "brand": "ZANDO HOME",
       "colors": ["#FF6B6B", "#4ECDC4", "#45B7D1", "#96CEB4", "#FFEAA7"],
-      "productType": "Pillow Case"
+      "productType": "Pillow"
     },
     {
       "id": 35,
@@ -558,10 +569,12 @@ export default function ZHome() {
     return categoryItems.filter(product => product.productType === type).length;
   };
 
-  // Define categories with dynamic counts
+  // Define 5 main categories with dynamic counts
   const categories = [
-    `Mattress (${getProductCountByType("Mattress")})`,
     `Quilt (${getProductCountByType("Quilt")})`,
+    `Mattress (${getProductCountByType("Mattress")})`,
+    `Cushions (${getProductCountByType("Cushions")})`,
+    `Pillow (${getProductCountByType("Pillow")})`,
     `Pillow Case (${getProductCountByType("Pillow Case")})`
   ];
 
@@ -581,7 +594,7 @@ export default function ZHome() {
     return 0;
   };
 
-  // Toggle category selection
+  // Toggle category selection (for the buttons above - AFFECTS OUTSIDE)
   const handleCategoryClick = (cat) => {
     if (selectedCategories.includes(cat)) {
       setSelectedCategories(selectedCategories.filter((item) => item !== cat));
@@ -590,28 +603,49 @@ export default function ZHome() {
     }
   };
 
-  // Sorting Handler
-  const applySorting = (itemsList) => {
-    const sorted = [...itemsList];
-    switch (sortOption) {
-      case "Price (High First)":
-        return sorted.sort((a, b) => cleanPriceValue(b.price) - cleanPriceValue(a.price));
-      case "Price (Low First)":
-        return sorted.sort((a, b) => cleanPriceValue(a.price) - cleanPriceValue(b.price));
-      case "Discount (High First)":
-        return sorted.sort((a, b) => (b.discount || 0) - (a.discount || 0));
-      case "Discount (Low First)":
-        return sorted.sort((a, b) => (a.discount || 0) - (b.discount || 0));
-      case "New items":
-        return sorted.sort((a, b) => b.id - a.id);
-      case "Recommend":
-      default:
-        return sorted;
+  // Toggle filter selection (for the filter drawer - UI ONLY)
+  const handleFilterToggle = (cat) => {
+    if (filterCategories.includes(cat)) {
+      setFilterCategories(filterCategories.filter((item) => item !== cat));
+    } else {
+      setFilterCategories([...filterCategories, cat]);
     }
   };
 
-  // Filter by selected categories (using productType) - EXACT MATCH
+  // Toggle Size Selection (UI ONLY)
+  const toggleSize = (size) => {
+    setSelectedOptions(prev => {
+      if (prev.sizes.includes(size)) {
+        return { ...prev, sizes: prev.sizes.filter(s => s !== size) };
+      } else {
+        return { ...prev, sizes: [...prev.sizes, size] };
+      }
+    });
+  };
+
+  // Toggle Color Selection (UI ONLY)
+  const toggleColor = (colorName) => {
+    setSelectedOptions(prev => {
+      if (prev.colors.includes(colorName)) {
+        return { ...prev, colors: prev.colors.filter(c => c !== colorName) };
+      } else {
+        return { ...prev, colors: [...prev.colors, colorName] };
+      }
+    });
+  };
+
+  // Toggle Brand Box (UI ONLY)
+  const toggleBrand = () => {
+    setSelectedOptions(prev => ({
+      ...prev,
+      brand: !prev.brand
+    }));
+  };
+
+  // Filter by selected categories (Only for Top Buttons)
   const matchesFilter = (product) => {
+    // Only use selectedCategories (top buttons) for actual filtering
+    // filterCategories is strictly UI only
     if (selectedCategories.length === 0) return true;
     const productType = product.productType || "";
     return selectedCategories.some((cat) => {
@@ -620,66 +654,126 @@ export default function ZHome() {
     });
   };
 
-  // Filter by price range
-  const matchesPriceRange = (product) => {
-    const price = cleanPriceValue(product.price);
-    return price >= minPrice && price <= maxPrice;
+  // Apply sorting based on selected option (for outside)
+  const applySorting = (items) => {
+    const sortedItems = [...items];
+    
+    switch(sortOption) {
+      case "Recommend":
+        return sortedItems.sort((a, b) => a.id - b.id);
+      case "New items":
+        return sortedItems.sort((a, b) => b.id - a.id);
+      case "Price (High First)":
+        return sortedItems.sort((a, b) => cleanPriceValue(b.price) - cleanPriceValue(a.price));
+      case "Price (Low First)":
+        return sortedItems.sort((a, b) => cleanPriceValue(a.price) - cleanPriceValue(b.price));
+      case "Discount (High First)":
+        return sortedItems.sort((a, b) => (b.discount || 0) - (a.discount || 0));
+      case "Discount (Low First)":
+        return sortedItems.sort((a, b) => (a.discount || 0) - (b.discount || 0));
+      default:
+        return sortedItems;
+    }
   };
 
-  // Apply all filters and sorting
+  // Apply all filters and sorting for outside
   const filteredItems = applySorting(
-    categoryItems.filter(product => matchesFilter(product) && matchesPriceRange(product))
+    categoryItems.filter(product => matchesFilter(product))
   );
 
-  const scroll = (direction) => {
-    if (!scrollRef.current) return;
-    scrollRef.current.scrollBy({
-      left: direction === "left" ? -200 : 200,
-      behavior: "smooth",
-    });
-  };
+  // Count only filter drawer selections (not category buttons)
+  const filterCount = filterCategories.length;
+
+  // Handle scroll visibility
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      // Hide when scrolling down, show when scrolling up
+      if (currentScrollY > lastScrollY && currentScrollY > 50) {
+        setIsNavVisible(false);
+      } else {
+        setIsNavVisible(true);
+      }
+      
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
+
+  // PREVENT BACKGROUND SCROLLING WHEN DRAWER IS OPEN
+  useEffect(() => {
+    if (isFilterOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isFilterOpen]);
+
+  // Color Data mapped for easy toggling - All color swatches are now square (no border radius)
+  const colorItems = [
+    { name: 'Black', color: 'bg-black', border: 'border-gray-300' },
+    { name: 'Blue', color: 'bg-blue-600', border: 'border-gray-300' },
+    { name: 'Brown', color: 'bg-[#a52a2a]', border: 'border-gray-300' },
+    { name: 'Cream', color: 'bg-[#FFFAF0]', border: 'border border-gray-400' },
+    { name: 'Gray', color: 'bg-gray-400', border: 'border-gray-300' },
+    { name: 'Green', color: 'bg-green-700', border: 'border-gray-300' },
+    { name: 'Orange', color: 'bg-[#ffa500]', border: 'border-gray-300' },
+    { name: 'Pink', color: 'bg-[#ff00ff]', border: 'border-gray-300' },
+    { name: 'Printed', color: null, border: null },
+    { name: 'Purple', color: 'bg-purple-700', border: 'border-gray-300' },
+    { name: 'Red', color: 'bg-red-600', border: 'border-gray-300' },
+    { name: 'White', color: 'bg-[#FFFFFF]', border: 'border border-gray-400' },
+    { name: 'Yellow', color: 'bg-yellow-300', border: 'border-gray-300' },
+  ];
+  
+  // Size items mapped for easy toggling
+  const sizeItems = ['6', '8', '10', 'Free size'];
 
   return (
     <>
-      {/* Filter and Category Slider Navigation */}
-      <div className="w-full bg-white sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto flex items-center gap-3 py-4 px-4 sm:px-6 font-['Helvetica',sans-serif] text-[16px] font-normal leading-[25.144px] tracking-normal normal-case text-[#211e1e]">
+      {/* Filter and Category Slider Navigation - Made responsive */}
+      <div 
+        className={`w-full bg-white sticky top-0 z-10 transition-transform duration-300 ${
+          isNavVisible ? 'translate-y-0' : '-translate-y-full'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-2 md:gap-3 py-3 md:py-4 px-3 sm:px-6 font-['Helvetica',sans-serif] text-sm md:text-[16px] font-normal leading-[25.144px] tracking-normal normal-case text-[#211e1e]">
 
           <span className="hidden md:block whitespace-nowrap leading-[25.144px] tracking-normal normal-case">
             Home & Living ({filteredItems.length} Items)
           </span>
 
-          {/* Filter Trigger Button */}
+          {/* Filter Trigger Button - Responsive */}
           <button
             onClick={() => setIsFilterOpen(true)}
-            className="flex items-center justify-center gap-1.5 h-[40px] px-4 border-2 rounded-[4px] bg-white transition-colors select-none cursor-pointer"
+            className="flex items-center justify-center gap-1.5 h-[36px] md:h-[40px] px-3 md:px-4 border-2 rounded-[4px] bg-white transition-colors select-none cursor-pointer flex-shrink-0"
           >
-            <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-black">
+            <svg width="14" height="10" viewBox="0 0 16 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-black">
               <line x1="1" y1="2" x2="15" y2="2" />
               <line x1="3.5" y1="6" x2="12.5" y2="6" />
               <line x1="6" y1="10" x2="10" y2="10" />
             </svg>
-            <span className="text-[16px] font-medium text-black leading-[25.144px]">
+            <span className="text-sm md:text-[16px] font-medium text-black leading-[25.144px]">
               Filter
             </span>
-            {selectedCategories.length > 0 && (
+            {filterCount > 0 && (
               <span className="bg-black text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                {selectedCategories.length}
+                {filterCount}
               </span>
             )}
           </button>
 
-          {/* Products categories horizontal scroll */}
-          <div className="flex flex-1 items-center overflow-hidden">
-            <button 
-              onClick={() => scroll("left")} 
-              className="mr-2 flex h-11 w-8 items-center justify-center hover:text-black transition-colors cursor-pointer"
-            >
-              <ChevronLeft size={25} />
-            </button>
+          {/* Products categories horizontal scroll - Made responsive - NO ARROW ICONS */}
+          <div className="flex flex-1 items-center overflow-hidden min-w-[200px]">
             <div 
               ref={scrollRef} 
-              className="flex items-center gap-2 flex-1 overflow-x-auto scroll-smooth" 
+              className="flex items-center gap-1 md:gap-2 flex-1 overflow-x-auto scroll-smooth px-1" 
               style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
             >
               {categories.map((cat) => {
@@ -688,7 +782,7 @@ export default function ZHome() {
                   <button
                     key={cat}
                     onClick={() => handleCategoryClick(cat)}
-                    className={`flex items-center justify-center h-11 px-4 whitespace-nowrap rounded-md text-[16px] font-normal leading-[25.144px] tracking-normal normal-case transition-all flex-shrink-0 border cursor-pointer
+                    className={`flex items-center justify-center h-9 md:h-11 px-3 md:px-4 whitespace-nowrap rounded-md text-xs md:text-[16px] font-normal leading-[25.144px] tracking-normal normal-case transition-all flex-shrink-0 border cursor-pointer
                       ${isSelected
                         ? "bg-black text-white border-black"
                         : "border-gray-200 bg-white text-black hover:border-black hover:bg-gray-50"
@@ -699,222 +793,275 @@ export default function ZHome() {
                 );
               })}
             </div>
-            <button 
-              onClick={() => scroll("right")} 
-              className="ml-2 flex h-11 w-8 items-center justify-center hover:text-black transition-colors cursor-pointer"
-            >
-              <ChevronRight size={25} />
-            </button>
           </div>
 
-          {/* Sort By Trigger Button Area */}
-          <div className="relative">
-            <button
-              onClick={() => setIsSortOpen(!isSortOpen)}
-              className="flex items-center gap-2 h-[42px] px-4 border border-[#d9d9d9] rounded-[6px] bg-white text-[#000000] hover:border-black transition-colors duration-200 select-none cursor-pointer"
+          {/* Sort By Trigger Button Area - Updated with hover dropdown - NO GAP, FULL WIDTH, SQUARE, NO LINES */}
+          <div className="relative flex-shrink-0 ml-auto">
+            {/* Sort Button - Hover triggers dropdown */}
+            <div 
+              className="relative inline-block"
+              onMouseEnter={() => setIsSortOpen(true)}
+              onMouseLeave={() => setIsSortOpen(false)}
             >
-              <svg width="11" height="14" viewBox="0 0 11 14" fill="currentColor" className="text-black">
-                <path d="M5.5 0L10.5 5H0.5L5.5 0Z" />
-                <path d="M5.5 14L0.5 9H10.5L5.5 14Z" />
-              </svg>
-              <span className="text-[16px] font-normal text-black leading-[25.144px] tracking-normal normal-case">
-                Sort by: {sortOption}
-              </span>
-            </button>
+              <button
+                className="flex items-center gap-1 md:gap-2 h-[36px] md:h-[42px] px-3 md:px-4 border border-[#d9d9d9] bg-white text-[#000000] hover:border-black transition-colors duration-200 select-none cursor-pointer w-full"
+              >
+                <svg width="10" height="12" viewBox="0 0 11 14" fill="currentColor" className="text-black">
+                  <path d="M5.5 0L10.5 5H0.5L5.5 0Z" />
+                  <path d="M5.5 14L0.5 9H10.5L5.5 14Z" />
+                </svg>
+                <span className="text-xs md:text-[16px] font-normal text-black leading-[25.144px] tracking-normal normal-case truncate max-w-[100px] md:max-w-none">
+                  Sort by: {sortOption}
+                </span>
+              </button>
 
-            {/* Backdrop & Dropdown Layout Overlay System for Sort */}
-            {isSortOpen && (
-              <>
-                <div
-                  className="fixed inset-0 z-20 bg-transparent"
-                  onClick={() => setIsSortOpen(false)}
-                />
-                <div className="absolute right-0 top-[46px] w-[180px] bg-white border border-gray-200 rounded shadow-lg z-30 py-1 overflow-hidden">
-                  {sortOptions.map((option) => (
-                    <button
-                      key={option}
-                      onClick={() => {
-                        setSortOption(option);
-                        setIsSortOpen(false);
-                      }}
-                      className={`w-full text-left px-4 py-2 hover:bg-gray-50 transition-colors whitespace-nowrap cursor-pointer
-                        ${sortOption === option ? "font-semibold text-black bg-gray-50" : "font-normal text-gray-700"}`}
-                      style={{
-                        fontFamily: "Helvetica, sans-serif",
-                        fontSize: "14px",
-                        fontWeight: sortOption === option ? 600 : 400,
-                        lineHeight: "22px",
-                        letterSpacing: "-0.2px",
-                        textTransform: "none",
-                        color: "rgba(0, 0, 0, 0.85)"
-                      }}
-                    >
-                      {option}
-                    </button>
-                  ))}
-                </div>
-              </>
-            )}
+              {/* Dropdown with smooth slide animation - NO GAP, FULL WIDTH, SQUARE, NO LINES */}
+              <div 
+                className={`absolute left-0 w-full bg-white border border-t-0 border-[#d9d9d9] z-30 overflow-hidden transition-all duration-300 ease-in-out origin-top ${
+                  isSortOpen 
+                    ? 'opacity-100 scale-y-100 translate-y-0 pointer-events-auto' 
+                    : 'opacity-0 scale-y-0 -translate-y-2 pointer-events-none'
+                }`}
+                style={{ 
+                  top: '100%',
+                  transformOrigin: 'top center'
+                }}
+              >
+                {sortOptions.map((option) => (
+                  <button
+                    key={option}
+                    onClick={() => {
+                      setSortOption(option);
+                      setIsSortOpen(false);
+                    }}
+                    className={`w-full text-left px-3 md:px-4 py-1.5 md:py-2 hover:bg-gray-50 transition-colors whitespace-nowrap cursor-pointer text-sm md:text-[14px]
+                      ${sortOption === option ? "font-semibold text-black bg-gray-50" : "font-normal text-gray-700"}`}
+                    style={{
+                      fontFamily: "Helvetica, sans-serif",
+                      fontWeight: sortOption === option ? 600 : 400,
+                      lineHeight: "22px",
+                      letterSpacing: "-0.2px",
+                      textTransform: "none",
+                      color: "rgba(0, 0, 0, 0.85)"
+                    }}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
         </div>
       </div>
 
-      {/* Slide-Over Drawer Filter Panel */}
-      {isFilterOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end overflow-hidden">
-          <div
-            className="fixed inset-0 bg-black/30 transition-opacity cursor-pointer"
-            onClick={() => setIsFilterOpen(false)}
-          />
+      {/* Slide-Over Drawer Filter Panel - always mounted so it can animate in/out; NO close on outside click/touch */}
+      <div
+        className={`fixed inset-0 z-50 flex justify-end overflow-hidden ${
+          isFilterOpen ? "" : "pointer-events-none"
+        }`}
+      >
+        {/* Invisible layer that blocks all interaction with the page behind while open.
+            It intentionally has NO onClick handler, so tapping/clicking anywhere on it
+            does nothing and the drawer stays open — only the X button closes it. */}
+        <div
+          className={`absolute inset-0 bg-transparent transition-opacity duration-1000 ${
+            isFilterOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          }`}
+        />
 
-          <div
-            className="relative bg-white shadow-xl flex flex-col justify-between select-none z-10 transition-transform duration-300 transform translate-x-0"
-            style={{
-              width: "485px",
-              height: "auto",
-              maxHeight: "100vh",
-              fontFamily: "Helvetica, sans-serif",
-              fontWeight: 400,
-              lineHeight: "25.144px",
-              letterSpacing: "-0.2px",
-              textTransform: "none",
-              color: "rgba(0, 0, 0, 0.85)"
-            }}
-          >
-            <div className="flex items-center justify-between px-10 py-4 border-b border-gray-100">
-              <span className="font-semibold text-[20px] text-black">Filter</span>
+        <div
+          className={`relative bg-white shadow-xl flex flex-col justify-between select-none z-10 transition-transform duration-1000 ease-in-out transform w-full sm:w-[500px] ${
+            isFilterOpen ? "translate-x-0 pointer-events-auto" : "translate-x-full pointer-events-none"
+          }`}
+          style={{
+            maxHeight: "100vh",
+            fontFamily: "Helvetica, sans-serif",
+            fontWeight: 400,
+            lineHeight: "25.144px",
+            letterSpacing: "-0.2px",
+            textTransform: "none",
+            color: "rgba(0, 0, 0, 0.85)"
+          }}
+        >
+          {/* Header */}
+          <div className="flex items-center justify-between px-8 py-4 border-b border-gray-100">
+            <span className="font-bold text-[22px] text-black">Filter</span>
+            <button
+              onClick={() => setIsFilterOpen(false)}
+              className="text-black cursor-pointer p-1 hover:bg-gray-100 rounded"
+            >
+              <X size={28} />
+            </button>
+          </div>
+
+          {/* Scrollable Filter Body */}
+          <div className="flex-1 overflow-y-auto px-8 py-6 space-y-8">
+
+            {/* 1. Sort By Section (Font 20px) - UI ONLY, DOES NOT AFFECT OUTSIDE */}
+            <div className="space-y-2">
+              <h3 className="font-bold text-black text-[20px] mb-2">Sort by</h3>
+              <div className="space-y-1">
+                {sortOptions.map((option) => (
+                  <label key={option} className="flex items-center gap-2 cursor-pointer text-[16px] text-gray-800">
+                    <input
+                      type="radio"
+                      checked={filterSortOption === option}
+                      onChange={() => {
+                        setFilterSortOption(option);
+                      }}
+                      className="accent-black cursor-pointer w-4 h-4"
+                    />
+                    <span>{option}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* 2. Brand Section (Font 26px) - Clickable Toggle added */}
+            <div className="space-y-2">
+              <h3 className="font-bold text-black text-[26px] mb-2">Brand</h3>
               <button
-                onClick={() => setIsFilterOpen(false)}
-                className="text-black cursor-pointer"
+                onClick={toggleBrand}
+                className={`border rounded px-3 py-2 flex items-center transition-colors cursor-pointer w-full
+                  ${selectedOptions.brand ? 'bg-black text-white border-black' : 'border-gray-300 text-gray-800 bg-white hover:border-black'}`}
               >
-                <X size={25} />
+                <span className="text-[16px]">ZANDO HOME (72)</span>
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-10 space-y-5 text-[16px]">
-
-              <div>
-                <h3 className="font-semibold text-black text-[26px] mb-4">Sort by</h3>
-                <div className="space-y-1">
-                  {sortOptions.map((option) => (
-                    <label key={option} className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="radio"
-                        checked={sortOption === option}
-                        onChange={() => setSortOption(option)}
-                        className="accent-black cursor-pointer"
-                      />
-                      <span>{option}</span>
-                    </label>
-                  ))}
-                </div>
+            {/* 3. Price Range Section (Font 26px) - Starts exactly at 3$ - 54$ */}
+            <div className="space-y-2 pb-2">
+              <h3 className="font-bold text-black text-[26px] mb-2">Price Range</h3>
+              
+              <div className="text-center font-bold text-black text-[17px] mb-3 select-none">
+                {minPrice}$ - {maxPrice}$
               </div>
 
-              {/* Interactive Price filter */}
-              <div className="relative">
-                <h3 className="font-semibold text-black text-[26px] mb-2">Price Range</h3>
-
-                {/* Dynamically changing selected range text */}
-                <div className="text-center font-semibold text-black text-[18px] my-2 select-none">
-                  ${minPrice} - ${maxPrice}
-                </div>
-
-                <div className="relative w-full h-6 flex items-center group cursor-pointer">
-                  <div className="absolute left-0 right-0 top-1/2 bg-gray-100 group-hover:bg-black h-[3px] rounded pointer-events-none transition-colors duration-200" />
-
-                  <div
-                    className="absolute top-1/2 group-hover:bg-black h-[3px] pointer-events-none"
-                    style={{
-                      left: `${((minPrice - minLimit) / (maxLimit - minLimit)) * 100}%`,
-                      right: `${100 - ((maxPrice - minLimit) / (maxLimit - minLimit)) * 100}%`
-                    }}
-                  />
-
-                  <input
-                    type="range"
-                    min={minLimit}
-                    max={maxLimit}
-                    value={minPrice}
-                    onChange={(e) => {
-                      const value = Math.min(Number(e.target.value), maxPrice - 1);
-                      setMinPrice(value);
-                    }}
-                    className="absolute w-full h-0 pointer-events-none appearance-none cursor-pointer z-20 accent-[#8e8e8e] [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#8e8e8e] [&::-webkit-slider-thumb]:appearance-none"
-                  />
-                  <input
-                    type="range"
-                    min={minLimit}
-                    max={maxLimit}
-                    value={maxPrice}
-                    onChange={(e) => {
-                      const value = Math.max(Number(e.target.value), minPrice + 1);
-                      setMaxPrice(value);
-                    }}
-                    className="absolute w-full h-0 pointer-events-none appearance-none cursor-pointer z-20 accent-[#8e8e8e] [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#8e8e8e] [&::-webkit-slider-thumb]:appearance-none"
-                  />
-                </div>
-
-                <div className="flex justify-between text-[16px] text-black font-normal mt-1 select-none">
-                  <span>${minLimit}</span>
-                  <span>${maxLimit}</span>
-                </div>
+              {/* Flushed slider - padding removed for perfect label alignment */}
+              <div className="relative w-full h-7 flex items-center">
+                <div className="absolute left-0 right-0 top-1/2 bg-[#d1d1d1] h-[3px] rounded pointer-events-none" />
+                <div
+                  className="absolute top-1/2 bg-[#757575] h-[3px] pointer-events-none"
+                  style={{
+                    left: `${((minPrice - minLimit) / (maxLimit - minLimit)) * 100}%`,
+                    right: `${100 - ((maxPrice - minLimit) / (maxLimit - minLimit)) * 100}%`
+                  }}
+                />
+                <input
+                  type="range"
+                  min={minLimit}
+                  max={maxLimit}
+                  value={minPrice}
+                  onChange={(e) => {
+                    const value = Math.min(Number(e.target.value), maxPrice - 1);
+                    setMinPrice(value);
+                  }}
+                  className="absolute w-full h-0 pointer-events-none appearance-none cursor-pointer z-20 [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-[14px] [&::-webkit-slider-thumb]:h-[14px] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#8e8e8e] [&::-webkit-slider-thumb]:appearance-none"
+                />
+                <input
+                  type="range"
+                  min={minLimit}
+                  max={maxLimit}
+                  value={maxPrice}
+                  onChange={(e) => {
+                    const value = Math.max(Number(e.target.value), minPrice + 1);
+                    setMaxPrice(value);
+                  }}
+                  className="absolute w-full h-0 pointer-events-none appearance-none cursor-pointer z-20 [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:w-[14px] [&::-webkit-slider-thumb]:h-[14px] [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#8e8e8e] [&::-webkit-slider-thumb]:appearance-none"
+                />
               </div>
 
-              {/* Product Types Filter */}
-              <div className="">
-                <h3 className="font-semibold text-black text-[26px] mb-3">Product Types</h3>
-                <div className="space-y-2">
-                  {["Mattress", "Quilt", "Pillow Case"].map((type) => {
-                    const count = getProductCountByType(type);
-                    return (
-                      <label key={type} className="flex items-center gap-2 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={selectedCategories.some(cat => cat.includes(type))}
-                          onChange={() => {
-                            const catString = categories.find(cat => cat.includes(type));
-                            if (catString) handleCategoryClick(catString);
-                          }}
-                          className="accent-black w-4 h-4 cursor-pointer"
-                        />
-                        <span>{type} ({count})</span>
-                      </label>
-                    );
-                  })}
-                </div>
+              <div className="flex justify-between text-[16px] text-gray-800 font-normal mt-1 select-none">
+                <span>{minLimit}$</span>
+                <span>{maxLimit}$</span>
               </div>
-
             </div>
 
-            {/* Bottom Actions Row Controls */}
-            <div className="p-4 border-t border-gray-100 flex items-center gap-3 bg-white">
-              <button
-                onClick={() => {
-                  setSelectedCategories([]);
-                  setSortOption("Recommend");
-                  setMinPrice(0);
-                  setMaxPrice(50);
-                  setIsFilterOpen(false);
-                }}
-                className="flex-1 py-3 text-center bg-gray-100 hover:bg-gray-200 transition-colors text-black rounded text-[14px] font-medium cursor-pointer"
-              >
-                Clear
-              </button>
-              <button
-                onClick={() => setIsFilterOpen(false)}
-                className="flex-1 py-3 text-center bg-black hover:bg-black/90 transition-colors text-white rounded text-[14px] font-medium cursor-pointer"
-              >
-                APPLY
-              </button>
+            {/* 4. Size Section (Font 26px, Correct 3-col grid, 42.42px height) */}
+            <div className="space-y-2">
+              <h3 className="font-bold text-black text-[26px] mb-2">Size</h3>
+              <div className="grid grid-cols-3 gap-3">
+                {sizeItems.map((size) => {
+                  const isSelected = selectedOptions.sizes.includes(size);
+                  return (
+                    <button 
+                      key={size} 
+                      onClick={() => toggleSize(size)}
+                      className={`border rounded text-[16px] flex items-center justify-center transition-colors cursor-pointer
+                        ${isSelected ? 'bg-black text-white border-black' : 'border-gray-200 text-gray-800 bg-white hover:border-black'}`}
+                      style={{ height: "42.42px" }}
+                    >
+                      {size}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* 5. Color Section (Font 26px, Correct 3-col grid, 15x15 swatches) - All square (no border radius) */}
+            <div className="space-y-2 pb-4">
+              <h3 className="font-bold text-black text-[26px] mb-2">Color</h3>
+              <div className="grid grid-cols-3 gap-3">
+                {colorItems.map((item) => {
+                  const isSelected = selectedOptions.colors.includes(item.name);
+                  const isWhiteOrCream = item.name === 'White' || item.name === 'Cream';
+                  
+                  return (
+                    <button 
+                      key={item.name} 
+                      onClick={() => toggleColor(item.name)}
+                      className={`border rounded text-[16px] flex items-center justify-center gap-2 transition-colors cursor-pointer
+                        ${isSelected ? 'bg-black text-white border-black' : 'border-gray-200 text-gray-800 bg-white hover:border-black'}`}
+                      style={{ height: "42.42px" }}
+                    >
+                      {item.color && (
+                        <span 
+                          className={`${item.color} inline-block ${isWhiteOrCream ? 'border border-gray-400' : 'border border-gray-300'}`}
+                          style={{ width: "15px", height: "15px", margin: "0px 5px 0px 0px" }}
+                        ></span>
+                      )}
+                      <span>{item.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
           </div>
-        </div>
-      )}
 
-      {/* Product Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-7 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-8">
+          {/* Bottom Actions Row - no border/container line around it anymore */}
+          <div className="flex items-center justify-between gap-4 px-8 py-5">
+            <button
+              onClick={() => {
+                setFilterCategories([]);
+                setSelectedCategories([]);
+                setSortOption("Discount (High First)");
+                setFilterSortOption("Discount (High First)");
+                setMinPrice(3);
+                setMaxPrice(54);
+                setSelectedOptions({ sizes: [], colors: [], brand: false });
+                setIsFilterOpen(false);
+              }}
+              className="text-center bg-[#EEEAEA] hover:bg-[#e2dede] transition-colors text-black rounded font-medium cursor-pointer"
+              style={{ width: "214.64px", height: "42.8px", fontSize: "16px", padding: "8.82812px 83.9688px" }}
+            >
+              Clear
+            </button>
+            <button
+              onClick={() => setIsFilterOpen(false)}
+              className="text-center bg-black hover:bg-black/90 transition-colors text-white rounded font-medium cursor-pointer uppercase"
+              style={{ width: "214.64px", height: "42.8px", fontSize: "16px", padding: "8.82812px 83.9688px" }}
+            >
+              APPLY
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      {/* Product Grid - OUTSIDE ONLY RESPONDS TO TOP CATEGORY BUTTONS AND OUTSIDE SORTING */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 md:py-7 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-x-5 md:gap-y-8">
         {filteredItems.map((product) => (
           <CategoryCard key={product.id} product={product} />
         ))}
@@ -922,8 +1069,8 @@ export default function ZHome() {
 
       {/* No Products Message */}
       {filteredItems.length === 0 && (
-        <div className="text-center py-12">
-          <p className="text-gray-500">No products found matching your filters.</p>
+        <div className="text-center py-8 md:py-12">
+          <p className="text-gray-500 text-sm md:text-base">No products found matching your filters.</p>
         </div>
       )}
 
