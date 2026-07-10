@@ -10,7 +10,7 @@ function CategoryCard({ product }) {
   return (
     <div className="overflow-hidden pl-1 flex flex-col w-full bg-white">
       {/* Product Image Wrapper */}
-      <div className="relative w-[305px] h-[406px] overflow-hidden bg-gray-50">
+      <div className="relative w-76.25 h-101.5 overflow-hidden bg-gray-50">
         <img
           src={image}
           alt={name}
@@ -47,7 +47,6 @@ function CategoryCard({ product }) {
               className={`
               font-[Helvetica,sans-serif]
               text-[17px]
-              font-[700]
               font-semibold
               leading-[26.7155px]
               tracking-[-0.2px]
@@ -75,7 +74,7 @@ function CategoryCard({ product }) {
 
         {/* Product Title Description updated with exact styles */}
         <p
-          className="order-2 w-[295px] h-[25px] -mt-1 overflow-hidden whitespace-nowrap text-ellipsis"
+          className="order-2 w-73.75 h-6.25 -mt-1 overflow-hidden whitespace-nowrap text-ellipsis"
           style={{
             fontFamily: "Helvetica, sans-serif",
             fontSize: "16px",
@@ -893,7 +892,7 @@ export default function Kids() {
           {/* Filter Trigger Button */}
           <button
             onClick={() => setIsFilterOpen(true)}
-            className="flex items-center justify-center gap-1.5 h-[40px] px-4 border-2 rounded-[4px] bg-white transition-colors select-none"
+            className="flex items-center justify-center gap-1.5 h-10 px-4 border-2 rounded-sm bg-white transition-colors select-none"
           >
             <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="text-black">
               <line x1="1" y1="2" x2="15" y2="2" />
@@ -920,7 +919,7 @@ export default function Kids() {
                   <button
                     key={cat}
                     onClick={() => handleCategoryClick(cat)}
-                    className={`flex items-center justify-center h-11 px-4 whitespace-nowrap rounded-md text-[16px] font-normal leading-[25.144px] tracking-normal normal-case transition-all flex-shrink-0 border
+                    className={`flex items-center justify-center h-11 px-4 whitespace-nowrap rounded-md text-[16px] font-normal leading-[25.144px] tracking-normal normal-case transition-all shrink-0 border
             ${isSelected
                         ? "bg-black text-white"
                         : "border-gray-200 bg-white text-black hover:border-black hover:bg-gray-50"
@@ -938,7 +937,7 @@ export default function Kids() {
           <div className="relative">
             <button
               onClick={() => setIsSortOpen(!isSortOpen)}
-              className="flex items-center gap-2 h-[42px] px-4 border border-[#d9d9d9] rounded-[6px] bg-white text-[#000000] hover:border-black transition-colors duration-200 select-none"
+              className="flex items-center gap-2 h-10.5 px-4 border border-[#d9d9d9] rounded-md bg-white text-[#000000] hover:border-black transition-colors duration-200 select-none"
             >
               <svg width="11" height="14" viewBox="0 0 11 14" fill="currentColor" className="text-black">
                 <path d="M5.5 0L10.5 5H0.5L5.5 0Z" />
@@ -956,7 +955,7 @@ export default function Kids() {
                   className="fixed inset-0 z-20 bg-transparent"
                   onClick={() => setIsSortOpen(false)}
                 />
-                <div className="absolute right-0 top-[46px] w-[180px] bg-white border border-gray-200 rounded shadow-lg z-30 py-1 overflow-hidden">
+                <div className="absolute right-0 top-11.5 w-45 bg-white border border-gray-200 rounded shadow-lg z-30 py-1 overflow-hidden">
                   {sortOptions.map((option) => (
                     <button
                       key={option}
@@ -1050,11 +1049,11 @@ export default function Kids() {
                 <div className="relative w-full h-6 flex items-center group cursor-pointer">
 
                   {/* Visual Track Line background - now turns black on hover using group-hover */}
-                  <div className="absolute left-0 right-0 top-1/2 bg-gray-100 group-hover:bg-black h-[3px] rounded pointer-events-none transition-colors duration-200" />
+                  <div className="absolute left-0 right-0 top-1/2 bg-gray-100 group-hover:bg-black h-0.75 rounded pointer-events-none transition-colors duration-200" />
 
                   {/* Dynamic Active Bar between the two inputs */}
                   <div
-                    className="absolute top-1/2 group-hover:bg-black h-[3px] pointer-events-none"
+                    className="absolute top-1/2 group-hover:bg-black h-0.75 pointer-events-none"
                     style={{
                       left: `${((minPrice - minLimit) / (maxLimit - minLimit)) * 100}%`,
                       right: `${100 - ((maxPrice - minLimit) / (maxLimit - minLimit)) * 100}%`,
@@ -1120,7 +1119,7 @@ export default function Kids() {
                       className="flex items-center gap-3 border border-gray-200 p-3 rounded cursor-pointer hover:border-black transition-colors bg-white font-medium"
                     >
                       <span
-                        className="w-4 h-4 border border-gray-300 flex-shrink-0 rounded-none"
+                        className="w-4 h-4 border border-gray-300 shrink-0 rounded-none"
                         style={{ backgroundColor: color.hex }}
                       />
                       <span className="text-black">{color.name}</span>
