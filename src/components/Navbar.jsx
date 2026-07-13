@@ -11,6 +11,7 @@ export default function Navbar() {
   const [showPassword, setShowPassword] = useState(false);
   const [activeMenu, setActiveMenu] = useState(null);
   const [activeTab, setActiveTab] = useState("login");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const provinces = [
     "Banteay Meanchey",
@@ -62,11 +63,19 @@ export default function Navbar() {
   }, []);
   const dropdownRef = useRef(null);
   return (
-    <header className="shadow-md bg-white relative z-50">
-      <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <header className="relative z-50 bg-white shadow-md">
+      <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 lg:px-6">
+        <div className="flex items-center">
+          <button
+            type="button"
+            className="mr-3 lg:hidden"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+          >
+            <span className="material-symbols-outlined text-3xl">menu</span>
+          </button>
 
-        {/* LEFT MENU */}
-        <ul className="flex gap-8 font-medium">
+          {/* LEFT MENU */}
+          <ul className="hidden gap-8 font-medium lg:flex">
 
           {/* WOMEN */}
           <li
@@ -463,65 +472,85 @@ export default function Navbar() {
           </li>
 
         </ul>
+        </div>
 
-        {/* LOGO */}
-        <Link to="/" className="text-3xl font-bold">
+        <Link to="/" className="text-3xl font-bold tracking-wider">
           ZANDO
         </Link>
 
-        {/* SEARCH BAR */}
-        <SearchBar onSearch={(query) => console.log("Searching for:", query)} />
+        <div className="flex items-center gap-3">
+          <div className="hidden lg:block">
+            <SearchBar onSearch={(query) => console.log(query)} />
+          </div>
 
-        {/* RIGHT ICONS */}
-        <div className="flex items-center gap-5">
-          {/* Notification */}
-          {/* Notification */}
+          <button type="button" className="hidden md:block lg:hidden">
+            <span className="material-symbols-outlined">search</span>
+          </button>
+
           <button
+            type="button"
+            className="hidden lg:block"
             onClick={() => {
               setOpenshopping(false);
               setOpenNotification(true);
             }}
           >
-            <span className="material-symbols-outlined">
-              notifications
-            </span>
+            <span className="material-symbols-outlined">notifications</span>
           </button>
 
-          <Link to="/favorites">
-            {/* <FaHeart className="text-xl hover:text-gray-600" /> */}
-            <span className="material-symbols-outlined">
-              favorite
-            </span>
+          <Link to="/favorites" className="hidden lg:block">
+            <span className="material-symbols-outlined">favorite</span>
           </Link>
 
-          {/* Shopping */}
           <button
+            type="button"
             onClick={() => {
               setOpenNotification(false);
               setOpenshopping(true);
             }}
           >
-            <span className="material-symbols-outlined">
-              shopping_bag
-            </span>
+            <span className="material-symbols-outlined">shopping_bag</span>
           </button>
 
           <button
+            type="button"
+            className="hidden bg-black px-4 py-2 rounded text-white lg:block"
             onClick={() => setOpenLogin(true)}
-            className="bg-black text-white px-4 py-2 rounded"
           >
             LOGIN
           </button>
 
           <button
+            type="button"
+            className="hidden bg-black px-4 py-2 rounded text-white lg:block"
             onClick={() => setOpenLogin(true)}
-            className="bg-black text-white px-4 py-2 rounded"
           >
             REGISTER
           </button>
         </div>
-
       </nav>
+
+      {mobileMenuOpen && (
+        <div className="border-t bg-white px-4 py-4 lg:hidden">
+          <div className="flex flex-col gap-3 text-sm font-semibold uppercase">
+            <Link to="/women" className="py-2">
+              Women
+            </Link>
+            <Link to="/men" className="py-2">
+              Men
+            </Link>
+            <Link to="/kids" className="py-2">
+              Kids
+            </Link>
+            <Link to="/zhome" className="py-2">
+              Z.Home
+            </Link>
+            <Link to="/lifestyle" className="py-2">
+              Lifestyle
+            </Link>
+          </div>
+        </div>
+      )}
       {/* Overlay */}
       <div
         onClick={() => setOpenNotification(false)}
