@@ -138,7 +138,7 @@ export default function Lifestyle_living() {
         "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/ZANDO%20HOME/7512507019/7512507018/7512507183/Tissue%20Box-cr-450x672.jpg",
       name: "Decorative Vase",
       category: "Home Accessories",
-      price: "US $4.00" ,
+      price: "US $4.00",
       originalPrice: "US $5.00",
       discount: 55,
       brand: "HYGGE",
@@ -150,7 +150,7 @@ export default function Lifestyle_living() {
         "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-05/75125111356/image_2026-05-03_18-51-14-cr-450x672.jpg",
       name: "Decoration",
       category: "Home Accessories",
-      price:"US $3.32",
+      price: "US $3.32",
       originalPrice: "US $6.59",
       discount: 25,
       brand: "HYGGE",
@@ -247,7 +247,7 @@ export default function Lifestyle_living() {
         "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/ZANDO%202026/75125111353/75125111350/75125021087/75125101370/7512507127/75125111355/image_2026-05-02_18-15-10-cr-450x672.jpg",
       name: "Decoration",
       category: "Home Accessories",
-      price:"US $2.31",
+      price: "US $2.31",
       originalPrice: "US $4.00",
       discount: 20,
       brand: "HYGGE",
@@ -259,7 +259,7 @@ export default function Lifestyle_living() {
         "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/ZANDO%202026/75125111353/75125111350/image_2026-05-02_18-29-37-cr-450x672.jpg",
       name: "Decoration",
       category: "Home Accessories",
-      price:"US $3.52",
+      price: "US $3.52",
       originalPrice: "US $5.00",
       discount: 25,
       brand: "HYGGE",
@@ -440,7 +440,7 @@ export default function Lifestyle_living() {
       name: "Crispers Set (4pcs )",
       category: "Storages",
       price: "US $2.00",
-      originalPrice:"US $4.00",
+      originalPrice: "US $4.00",
       discount: 60,
       brand: "HYGGE",
       colors: ["#f4c2c2", "#008000"],
@@ -684,8 +684,8 @@ export default function Lifestyle_living() {
 
   // Filter by category
   const filteredProducts = productsWithSortData.filter(
-  (item) => item.category === activeCategory,
-);
+    (item) => item.category === activeCategory,
+  );
 
   const sortedProducts = [...filteredProducts].sort((a, b) => {
     switch (selectedSort) {
@@ -717,17 +717,26 @@ export default function Lifestyle_living() {
       <style className="">{rangeStyles}</style>
       <div className="flex justify-center flex-1">
         <div className="w-[1322px] ">
-          <div className="flex items-center justify-between h-[60px] pl-10 pr-10">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 min-h-[60px] px-4 md:px-6 lg:px-10 py-3">
             {/* Left */}
-            <div className="flex items-center gap-3">
-              <h1 className="text-[16px] font-normal">
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-[14px] md:text-[16px] font-normal whitespace-nowrap">
                 Lifestyle & Living
                 <span className="ml-1">(41 Items)</span>
               </h1>
 
               <button
                 onClick={() => setIsFilterOpen(true)}
-                className="h-9 px-5 border border-gray-300  text-[16px] bg-white hover:bg-gray-50 transition"
+                className="
+        h-9
+        px-4 md:px-5
+        border border-gray-300
+        text-[14px] md:text-[16px]
+        bg-white
+        hover:bg-gray-50
+        transition
+        whitespace-nowrap
+      "
               >
                 ☰ Filter
               </button>
@@ -736,30 +745,79 @@ export default function Lifestyle_living() {
                 <button
                   key={category.name}
                   onClick={() => setActiveCategory(category.name)}
-                  className={`h-9 px-5 rounded border transition-colors ${
-                    activeCategory === category.name
-                      ? "bg-black text-white border-black"
-                      : "bg-white text-black border-gray-300 hover:bg-gray-100"
-                  }`}
+                  className={`
+          h-9
+          px-4 md:px-5
+          rounded
+          border
+          text-[14px] md:text-[16px]
+          whitespace-nowrap
+          transition-colors
+          ${
+            activeCategory === category.name
+              ? "bg-black text-white border-black"
+              : "bg-white text-black border-gray-300 hover:bg-gray-100"
+          }
+        `}
                 >
                   {category.name} ({category.count})
                 </button>
               ))}
             </div>
 
-            {/* Sortby */}
-            <div className="relative group w-56">
-              <button className="w-[300px] h-12 px-5 border border-gray-300 rounded text-[16px] bg-white hover:bg-gray-50 transition-all duration-2000">
+            {/* Sort By */}
+            <div className="relative group w-full sm:w-56 lg:w-auto">
+              <button
+                className="
+        w-full
+        md:w-[240px]
+        lg:w-[300px]
+        h-12
+        px-5
+        border border-gray-300
+        rounded
+        text-[14px]
+        md:text-[16px]
+        bg-white
+        hover:bg-gray-50
+        transition
+      "
+              >
                 ⇅ Sort by:{" "}
                 {sortOptions.find((item) => item.value === selectedSort)?.label}
               </button>
 
-              <div className="absolute right-0 top-full mt-1 hidden group-hover:block w-56 bg-white border border-gray-300 rounded-md shadow-lg z-50">
+              <div
+                className="
+        absolute
+        right-0
+        top-full
+        mt-1
+        hidden
+        group-hover:block
+        w-full
+        md:w-[240px]
+        lg:w-56
+        bg-white
+        border border-gray-300
+        rounded-md
+        shadow-lg
+        z-50
+      "
+              >
                 {sortOptions.map((option) => (
                   <button
                     key={option.value}
                     onClick={() => setSelectedSort(option.value)}
-                    className="block w-full px-4 py-2 text-left text-[15px] hover:bg-gray-100"
+                    className="
+            block
+            w-full
+            px-4
+            py-2
+            text-left
+            text-[15px]
+            hover:bg-gray-100
+          "
                   >
                     {option.label}
                   </button>
@@ -916,7 +974,7 @@ export default function Lifestyle_living() {
           )}
 
           {/* List of products */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-2 lg:grid-cols-4 p-3 sm:p-4">
             {sortedProducts.map((item) => (
               <CategoryCard key={item.id} product={item} />
             ))}

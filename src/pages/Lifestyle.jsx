@@ -78,11 +78,11 @@ export default function Lifestyle() {
   };
 
   const clearFilters = () => {
-  setSelectedSort("recommend");
-  setPriceRange([0, 33]);
-  setSelectedSize("Free size");
-  setSelectedColors([]);
-};
+    setSelectedSort("recommend");
+    setPriceRange([0, 33]);
+    setSelectedSize("Free size");
+    setSelectedColors([]);
+  };
 
   const rangeStyles = `
     .price-range-input {
@@ -444,7 +444,8 @@ export default function Lifestyle() {
       discount: 30,
       brand: "JOTOYS",
       colors: ["#f4c2c2", "#0000ff"],
-    },{
+    },
+    {
       id: 27,
       image:
         "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041369/JOTOYS%20(7)-cr-450x672.jpg",
@@ -588,7 +589,7 @@ export default function Lifestyle() {
       brand: "JOTOYS",
       colors: ["#f4c2c2", "#0000ff"],
     },
-     {
+    {
       id: 39,
       image:
         "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041367/JOTOYS%20(1)-cr-450x672.jpg",
@@ -600,7 +601,7 @@ export default function Lifestyle() {
       brand: "JOTOYS",
       colors: ["#f4c2c2", "#0000ff"],
     },
-     {
+    {
       id: 40,
       image:
         "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041367/JOTOYS%20(1)-cr-450x672.jpg",
@@ -612,7 +613,7 @@ export default function Lifestyle() {
       brand: "JOTOYS",
       colors: ["#f4c2c2", "#0000ff"],
     },
-     {
+    {
       id: 41,
       image:
         "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041367/JOTOYS%20(1)-cr-450x672.jpg",
@@ -624,7 +625,7 @@ export default function Lifestyle() {
       brand: "JOTOYS",
       colors: ["#f4c2c2", "#0000ff"],
     },
-     {
+    {
       id: 38,
       image:
         "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-06/75126041367/JOTOYS%20(1)-cr-450x672.jpg",
@@ -636,19 +637,19 @@ export default function Lifestyle() {
       brand: "JOTOYS",
       colors: ["#f4c2c2", "#0000ff"],
     },
-     {
+    {
       id: 42,
       image:
         "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-04/75125121290/Eye%20popper%20(1)-cr-450x672.jpg",
       name: "Blind Box",
-     category: "Blind Box",
+      category: "Blind Box",
       price: 4.38,
       originalPrice: 14.59,
       discount: 30,
       brand: "JOTOYS",
       colors: ["#f4c2c2", "#0000ff"],
     },
-     {
+    {
       id: 43,
       image:
         "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-04/75125121288/Wing%20Up%20Toy%20(2)-cr-450x672.jpg",
@@ -660,7 +661,7 @@ export default function Lifestyle() {
       brand: "JOTOYS",
       colors: ["#f4c2c2", "#0000ff"],
     },
-     {
+    {
       id: 44,
       image:
         "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-04/7512512021/Puzzle%20(1)-cr-450x672.jpg",
@@ -672,7 +673,7 @@ export default function Lifestyle() {
       brand: "JOTOYS",
       colors: ["#f4c2c2", "#0000ff"],
     },
-     {
+    {
       id: 45,
       image:
         "https://zand.sgp1.cdn.digitaloceanspaces.com/cache/catalog/products/2026-04/7512512023/Puzzle%20(1)%20(4)-cr-450x672.jpg",
@@ -740,17 +741,17 @@ export default function Lifestyle() {
       <style className="">{rangeStyles}</style>
       <div className="flex justify-center flex-1">
         <div className="w-[1322px] ">
-          <div className="flex items-center justify-between h-[60px] pl-10 pr-10">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 min-h-[60px] px-4 md:px-6 lg:px-10 py-3">
             {/* Left */}
-            <div className="flex items-center gap-3">
-              <h1 className="text-[16px] font-normal">
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-[16px] font-normal whitespace-nowrap">
                 Toys & Collectibles
                 <span className="ml-1">(152 Items)</span>
               </h1>
 
               <button
                 onClick={() => setIsFilterOpen(true)}
-                className="h-9 px-5 border border-gray-300 text-[16px] bg-white hover:bg-gray-50 transition"
+                className="h-9 px-4 md:px-5 border border-gray-300 text-[14px] md:text-[16px] bg-white hover:bg-gray-50 transition whitespace-nowrap"
               >
                 ☰ Filter
               </button>
@@ -759,7 +760,7 @@ export default function Lifestyle() {
                 <button
                   key={category.name}
                   onClick={() => setActiveCategory(category.name)}
-                  className={`h-9 px-5 rounded border transition-colors ${
+                  className={`h-9 px-4 md:px-5 rounded border text-[14px] md:text-[16px] transition-colors whitespace-nowrap ${
                     activeCategory === category.name
                       ? "bg-black text-white border-black"
                       : "bg-white text-black border-gray-300 hover:bg-gray-100"
@@ -770,19 +771,40 @@ export default function Lifestyle() {
               ))}
             </div>
 
-            {/* Sortby */}
-            <div className="relative group w-56">
-              <button className="w-[300px] h-12 px-5 border border-gray-300 rounded text-[16px] bg-white hover:bg-gray-50 transition-all duration-2000">
+            {/* Sort by */}
+            <div className="relative group w-full sm:w-56 lg:w-auto">
+              <button
+                className="
+        w-full sm:w-56 lg:w-[300px]
+        h-12 px-5 
+        border border-gray-300 rounded
+        text-[14px] md:text-[16px]
+        bg-white hover:bg-gray-50
+        transition-all
+      "
+              >
                 ⇅ Sort by:{" "}
                 {sortOptions.find((item) => item.value === selectedSort)?.label}
               </button>
 
-              <div className="absolute right-0 top-full mt-1 hidden group-hover:block w-56 bg-white border border-gray-300 rounded-md shadow-lg z-50">
+              <div
+                className="
+                  absolute right-0 top-full mt-1 
+                  hidden group-hover:block
+                  w-full sm:w-56
+                  bg-white border border-gray-300 
+                  rounded-md shadow-lg z-50
+                "
+              >
                 {sortOptions.map((option) => (
                   <button
                     key={option.value}
                     onClick={() => setSelectedSort(option.value)}
-                    className="block w-full px-4 py-2 text-left text-[15px] hover:bg-gray-100"
+                    className="
+                      block w-full px-4 py-2 
+                      text-left text-[15px]
+                      hover:bg-gray-100
+                    "
                   >
                     {option.label}
                   </button>
@@ -939,7 +961,7 @@ export default function Lifestyle() {
           )}
 
           {/* List of products */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 p-4">
             {sortedProducts.map((item) => (
               <CategoryCard key={item.id} product={item} />
             ))}
