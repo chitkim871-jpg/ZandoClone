@@ -205,7 +205,7 @@ export default function Navbar() {
                 </div>
 
                 <div>
-                  <h3 className="font-bold mb-4">Clothing</h3>
+                  <h3 className="font-bold mb-4"><Link to="/womenclothing">Clothing</Link></h3>
                   <ul className="space-y-2 text-gray-600">
                     <li>All</li>
                     <li>Tops</li>
@@ -347,7 +347,7 @@ export default function Navbar() {
                 </div>
 
                 <div>
-                  <h3 className="font-bold mb-4"><Link to="/bath-essentials">Bath Essentials</Link></h3>
+                  <h3 className="font-bold mb-4"><Link to="/bathessential">Bath Essentials</Link></h3>
                   <ul className="space-y-2 text-gray-600">
                     <li>All</li>
                     <li>Towels</li>
