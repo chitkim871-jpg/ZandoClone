@@ -478,9 +478,6 @@ export default function Men() {
     el.scrollBy({ left: el.clientWidth * 0.8, behavior: "smooth" });
   };
 
-  // Toggles a nav label in/out of the active selection, instead of replacing
-  // it — mirrors Men.jsx's handleBrandClick so multiple types can be active
-  // at once and clicking an active one deselects it.
   const handleCategoryClick = (name) => {
     setActiveCategory((prev) =>
       prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name]
@@ -905,169 +902,173 @@ export default function Men() {
     <div className="min-h-screen bg-white flex justify-center">
       <div className="w-full max-w-[1322px]">
         {/* Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-y-2 px-4 sm:px-6 py-3 border-b border-gray-100">
-          <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
-            <h1 className="whitespace-nowrap text-[16px]">
-              Clothing <span className="ml-1 text-black-000">(364 Items)</span>
-            </h1>
-
-            <button
-              type="button"
-              onClick={() => setIsFilterOpen(true)}
-              className="flex items-center h-9 px-4 border-2 border-black rounded-md bg-white hover:bg-gray-50 transition shrink-0"
-            >
-              <span className="mr-2">
-                <svg
-                  className="w-4 h-4"
-                  fill="currentColor"
-                  viewBox="0 0 16 16"
-                >
-                  <path d="M6 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5" />
-                </svg>
-              </span>
-              Filter
-            </button>
-
-            {/* Category Carousel Navigation */}
-            {hasCarousel && (
-              <button
-                type="button"
-                onClick={handlePrevCategory}
-                disabled={!canScrollLeft}
-                aria-label="Previous categories"
-                className="flex items-center justify-center h-8 w-8 text-gray-700 hover:text-black disabled:opacity-30 disabled:cursor-not-allowed transition shrink-0"
-              >
-                &#10094;
-              </button>
-            )}
-
-            <div
-              ref={scrollRef}
-              className="flex items-center gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory min-w-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {categories.map((category, index) => (
-                <button
-                  key={`${category.name}-${index}`}
-                  type="button"
-                  onClick={() => handleCategoryClick(category.name)}
-                  className={`h-[35px] px-4 whitespace-nowrap rounded border transition-colors shrink-0 snap-start ${
-                    activeCategory.includes(category.name)
-                      ? "bg-black text-white border-black"
-                      : "bg-transparent text-black border-gray-300 hover:bg-gray-100"
-                  }`}
-                >
-                  {category.name} ({category.count})
-                </button>
-              ))}
-            </div>
-
-            {hasCarousel && (
-              <button
-                type="button"
-                onClick={handleNextCategory}
-                disabled={!canScrollRight}
-                aria-label="Next categories"
-                className="flex items-center justify-center h-8 w-8 text-gray-700 hover:text-black disabled:opacity-30 disabled:cursor-not-allowed transition shrink-0"
-              >
-                &#10095;
-              </button>
-            )}
-          </div>
-
-          {/* Sort Menu */}
-          <div
-            ref={sortMenuRef}
-            className="relative ml-4"
-            onMouseEnter={() => setIsSortOpen(true)}
-            onMouseLeave={() => setIsSortOpen(false)}
-          >
-            <button
-              type="button"
-              onClick={() => setIsSortOpen((open) => !open)}
-              aria-haspopup="true"
-              aria-expanded={isSortOpen}
-              className="flex items-center gap-2 h-9 px-4 bg-gray-100 border-0 rounded-md whitespace-nowrap hover:bg-gray-200 transition"
-            >
-              <svg
-                stroke="currentColor"
-                fill="currentColor"
-                strokeWidth="0"
-                viewBox="0 0 320 512"
-                height="1em"
-                width="1em"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ transform: "translateY(-2px)" }}
-              >
-                <path d="M41 288h238c21.4 0 32.1 25.9 17 41L177 448c-9.4 9.4-24.6 9.4-33.9 0L24 329c-15.1-15.1-4.4-41 17-41zm255-105L177 64c-9.4-9.4-24.6-9.4-33.9 0L24 183c-15.1 15.1-4.4 41 17 41h238c21.4 0 32.1-25.9 17-41z"></path>
-              </svg>
-              <span>Sort by: {activeSortLabel}</span>
-            </button>
-
-            {isSortOpen && (
-              <div className="absolute right-0 top-full z-10 w-56 bg-white border border-gray-200 rounded-md shadow-lg py-1">
-                {SORT_OPTIONS.map((option) => (
-                  <button
-                    key={option.value}
-                    type="button"
-                    onClick={() => {
-                      setSortBy(option.value);
-                      setIsSortOpen(false);
-                    }}
-                    className={`w-full text-left px-4 py-2 text-sm whitespace-nowrap transition-colors ${
-                      sortBy === option.value
-                        ? "bg-gray-100 font-semibold text-black"
-                        : "text-gray-700 hover:bg-gray-50"
-                    }`}
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 px-4 sm:px-6 py-3 border-b border-gray-100">
+                  {/* Left Section */}
+                  <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0 overflow-hidden">
+                    <h1 className="whitespace-nowrap text-[16px] shrink-0">
+                      New In <span className="ml-1 text-black">(40 Items)</span>
+                    </h1>
+        
+                    <button
+                      type="button"
+                      onClick={() => setIsFilterOpen(true)}
+                      className="flex items-center h-11 lg:h-9 px-4 border-2 border-black rounded-md bg-white hover:bg-gray-50 transition shrink-0"
+                    >
+                      <span className="mr-2">
+                        <svg
+                          className="w-4 h-4"
+                          fill="currentColor"
+                          viewBox="0 0 16 16"
+                        >
+                          <path d="M6 10.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m-2-3a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11a.5.5 0 0 1-.5-.5" />
+                        </svg>
+                      </span>
+                      Filter
+                    </button>
+        
+                    {hasCarousel && (
+                      <button
+                        type="button"
+                        onClick={handlePrevCategory}
+                        disabled={!canScrollLeft}
+                        aria-label="Previous brands"
+                        className="hidden md:flex items-center justify-center h-8 w-8 text-gray-700 hover:text-black disabled:opacity-30 disabled:cursor-not-allowed transition shrink-0"
+                      >
+                        &#10094;
+                      </button>
+                    )}
+        
+                    <div
+                      ref={scrollRef}
+                      className="flex flex-1 min-w-0 items-center gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                      style={{ WebkitOverflowScrolling: "touch" }}
+                    >
+                      {categories.map((category) => (
+                        <button
+                          key={category.name}
+                          type="button"
+                          onClick={() => handleCategoryClick(category.name)}
+                          className={`h-[35px] px-4 whitespace-nowrap rounded border transition-colors shrink-0 snap-start ${
+                            activeCategory.includes(category.name)
+                              ? "bg-black text-white border-black"
+                              : "bg-transparent text-black border-gray-300 hover:bg-gray-100"
+                          }`}
+                        >
+                          {category.name} ({category.count})
+                        </button>
+                      ))}
+                    </div>
+        
+                    {hasCarousel && (
+                      <button
+                        type="button"
+                        onClick={handleNextCategory}
+                        disabled={!canScrollRight}
+                        aria-label="Next brands"
+                        className="hidden md:flex items-center justify-center h-8 w-8 text-gray-700 hover:text-black disabled:opacity-30 disabled:cursor-not-allowed transition shrink-0"
+                      >
+                        &#10095;
+                      </button>
+                    )}
+                  </div>
+        
+                  {/* Right Section */}
+                  <div
+                    ref={sortMenuRef}
+                    className="relative w-full lg:w-auto"
+                    onMouseEnter={() => setIsSortOpen(true)}
+                    onMouseLeave={() => setIsSortOpen(false)}
                   >
-                    {option.label}
-                  </button>
-                ))}
+                    <button
+                      type="button"
+                      onClick={() => setIsSortOpen((open) => !open)}
+                      aria-haspopup="true"
+                      aria-expanded={isSortOpen}
+                      className="flex w-full lg:w-auto lg:min-w-[190px] justify-center lg:justify-start items-center gap-2 h-11 lg:h-9 px-4 bg-gray-100 rounded-md hover:bg-gray-200 transition whitespace-nowrap"
+                    >
+                      <svg
+                        stroke="currentColor"
+                        fill="currentColor"
+                        strokeWidth="0"
+                        viewBox="0 0 320 512"
+                        height="1em"
+                        width="1em"
+                        xmlns="http://www.w3.org/2000/svg"
+                        style={{ transform: "translateY(-2px)" }}
+                      >
+                        <path d="M41 288h238c21.4 0 32.1 25.9 17 41L177 448c-9.4 9.4-24.6 9.4-33.9 0L24 329c-15.1-15.1-4.4-41 17-41zm255-105L177 64c-9.4-9.4-24.6-9.4-33.9 0L24 183c-15.1 15.1-4.4 41 17 41h238c21.4 0 32.1-25.9 17-41z" />
+                      </svg>
+        
+                      <span>Sort by: {activeSortLabel}</span>
+                    </button>
+        
+                    {isSortOpen && (
+                      <div className="absolute right-0 top-full z-10 mt-1 w-full lg:w-56 bg-white border border-gray-200 rounded-md shadow-lg py-1">
+                        {SORT_OPTIONS.map((option) => (
+                          <button
+                            key={option.value}
+                            type="button"
+                            onClick={() => {
+                              setSortBy(option.value);
+                              setIsSortOpen(false);
+                            }}
+                            className={`w-full text-left px-4 py-2 text-sm whitespace-nowrap transition-colors ${
+                              sortBy === option.value
+                                ? "bg-gray-100 font-semibold text-black"
+                                : "text-gray-700 hover:bg-gray-50"
+                            }`}
+                          >
+                            {option.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+        
+                {/* 4-Image Grid Responsive Rule Set */}
+                <style>{`
+                  .men-product-grid {
+                    display: grid;
+                    width: 100%;
+                    box-sizing: border-box;
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 1rem;
+                    padding: 1rem;
+                  }
+                  @media (min-width: 768px) {
+                    .men-product-grid {
+                      grid-template-columns: repeat(4, minmax(0, 1fr));
+                      gap: 1.5rem;
+                      padding: 1.5rem;
+                    }
+                  }
+                  @media (min-width: 1280px) {
+                    .men-product-grid {
+                      grid-template-columns: repeat(4, minmax(0, 1fr));
+                      gap: 1.75rem;
+                      padding: 1.5rem 0.5rem;
+                    }
+                  }
+                `}</style>
+                <div className="men-product-grid">
+                  {sortedItems.map((item) => (
+                    <ProductCard key={`${item.id}-${item.__index}`} product={item} />
+                  ))}
+                </div>
+                <div className="w-full bg-black text-white text-center py-5 text-xs tracking-widest font-bold my-6 uppercase select-none font-[Helvetica,sans-serif]">
+                  Shop US$40 Get Free Delivery!
+                </div>
+                <Footer />
               </div>
-            )}
-          </div>
-        </div>
-
-        {/* Product Grid */}
-        {/*
-          NOTE: Tailwind's grid-cols-* utilities do not render in this project
-          (the gridTemplateColumns core plugin appears to be disabled in
-          tailwind.config.js, which is outside the scope of this file). Rather
-          than depend on that utility, the column count here is plain CSS with
-          real @media rules at Tailwind's default breakpoints (640/768/1024px),
-          so it reflows correctly regardless of the Tailwind config.
-        */}
-        <style>{`
-          .clothing-product-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
-            padding: 1rem;
-          }
-          @media (min-width: 640px) {
-            .clothing-product-grid {
-              grid-template-columns: repeat(4, minmax(0, 1fr));
-              gap: 1.5rem;
-              padding: 1.5rem;
-            }
-          }
-        `}</style>
-        <div className="clothing-product-grid">
-          {sortedItems.map((item) => (
-            <ProductCard key={`${item.id}-${item.__index}`} product={item} />
-          ))}
-        </div>
-         <div className="w-full bg-black text-white text-center py-5 text-xs tracking-widest font-bold my-6 uppercase select-none font-[Helvetica,sans-serif]">
-        Shop US$40 Get Free Delivery!
-      </div>
-        <Footer />
-      </div>
-
-      <FilterDrawer
-        isOpen={isFilterOpen}
-        onClose={() => setIsFilterOpen(false)}
-        sortBy={sortBy}
-        setSortBy={setSortBy}
-      />
-    </div>
-  );
-}
+        
+              <FilterDrawer
+                isOpen={isFilterOpen}
+                onClose={() => setIsFilterOpen(false)}
+                sortBy={sortBy}
+                setSortBy={setSortBy}
+              />
+            </div>
+          );
+        }
+        
