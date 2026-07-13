@@ -8,7 +8,6 @@ function ProductCard({ product }) {
     product || {};
   const hasDiscount = discount && discount > 0;
 
-  // Helper to safely format prices whether passed as numbers (4.38) or strings ("US $5.99")
   const formatPrice = (value) => {
     if (value === undefined || value === null) return "";
     if (typeof value === "number") return `US $${value.toFixed(2)}`;
@@ -16,67 +15,63 @@ function ProductCard({ product }) {
   };
 
   return (
-    <div className="overflow-hidden pl-1 flex flex-col w-full bg-white">
-      {/* Product Image Wrapper */}
+    <div className="overflow-hidden flex flex-col w-full min-w-0 bg-white">
+      {/* Product Image Wrapper - Forced strict 305:406 aspect ratio for 4-col desktop alignment */}
       <div className="relative w-full aspect-[305/406] overflow-hidden bg-gray-50">
         <img
           src={image}
           alt={name}
-          className="w-full h-full object-cover transition-transform duration-300 "
+          className="w-full h-full object-cover transition-transform duration-300"
         />
 
         {hasDiscount && (
-          <div className="absolute top-2 left-2 bg-[#da292e] text-white px-3 py-1 rounded text-[16px]">
+          <div className="absolute top-2 left-2 bg-[#da292e] text-white px-2.5 py-0.5 rounded text-[14px] md:text-[15px] font-semibold">
             -{discount}%
           </div>
         )}
 
         {/* Rotated Brand Tag */}
         <div
-          className="absolute right-5 bottom-5 flex items-end select-none"
+          className="absolute right-3 bottom-4 md:right-5 md:bottom-5 flex items-end select-none"
           style={{
             writingMode: "vertical-rl",
             transform: "rotate(180deg)",
           }}
         >
-          <span className="text-[15px] font-normal tracking-widest text-black whitespace-nowrap">
+          <span className="text-[13px] md:text-[15px] font-normal tracking-widest text-black whitespace-nowrap">
             {brand}
           </span>
         </div>
       </div>
 
       {/* Product Details Section */}
-      <div className="py-2 px-1 flex flex-col gap-1">
+      <div className="py-2.5 px-0.5 flex flex-col gap-1">
         {/* Price and Heart Layout */}
         <div className="flex items-center justify-between order-1">
           <div className="flex items-center gap-2">
-            {/* Discount / Main Price */}
             <span
               className={`
               font-[Helvetica,sans-serif]
-              text-[17px]
-              font-[700]
+              text-[15px] md:text-[17px]
               font-bold
-              leading-[26.7155px]
+              leading-tight
               tracking-[-0.2px]
-              not-italic
               ${hasDiscount ? "text-[#DA292E]" : "text-[#212121]"}
               `}
             >
               {formatPrice(price)}
             </span>
 
-            {/* Original Price (shown when item is on discount) */}
             {originalPrice && (
-              <span className="text-[17px] text-gray-500 line-through">
+              <span className="text-[13px] md:text-[15px] text-gray-500 line-through">
                 {formatPrice(originalPrice)}
               </span>
             )}
           </div>
 
-          <button>
+          <button type="button" aria-label="Add to wishlist">
             <span
-              className="material-symbols-outlined text-lg leading-none"
+              className="material-symbols-outlined text-base md:text-lg leading-none"
               style={{ color: "rgba(0, 0, 0, 0.85)" }}
             >
               favorite
@@ -84,15 +79,14 @@ function ProductCard({ product }) {
           </button>
         </div>
 
-        {/* Product Title Description */}
+        {/* Product Title Description - Fixed height guarantees horizontal row alignment in 4-col layout */}
         <p
-          className="order-2 w-full h-[25px] -mt-1 overflow-hidden whitespace-nowrap text-ellipsis"
+          className="order-2 w-full h-[22px] md:h-[25px] overflow-hidden whitespace-nowrap text-ellipsis"
           style={{
             fontFamily: "Helvetica, sans-serif",
-            fontSize: "16px",
+            fontSize: "15px",
             fontWeight: 400,
-            lineHeight: "25.144px",
-            fontStyle: "normal",
+            lineHeight: "22px",
             letterSpacing: "-0.2px",
             color: "rgb(0, 0, 0)",
           }}
@@ -102,17 +96,17 @@ function ProductCard({ product }) {
 
         {/* Color Swatch Options */}
         {colors && colors.length > 0 && (
-          <div className="flex items-center gap-1.5 mt-1 order-3">
+          <div className="flex items-center gap-1.5 mt-0.5 order-3 h-[18px]">
             {colors.map((color, index) => (
               <span
                 key={index}
-                className="w-3.5 h-3.5 rounded-sm border border-gray-300 inline-block shadow-sm"
+                className="w-3.5 h-3.5 rounded-sm border border-gray-300 inline-block shadow-sm shrink-0"
                 style={{ backgroundColor: color }}
               />
             ))}
 
             {product.id === 1 && (
-              <span className="text-[15px] text-gray-500 font-normal leading-none pl-0.5 select-none">
+              <span className="text-[14px] text-gray-500 font-normal leading-none pl-0.5 select-none">
                 +
               </span>
             )}
@@ -122,6 +116,7 @@ function ProductCard({ product }) {
     </div>
   );
 }
+
 const SORT_OPTIONS = [
   { value: "recommend", label: "Recommend" },
   { value: "new", label: "New Items" },
@@ -131,7 +126,6 @@ const SORT_OPTIONS = [
   { value: "discount_asc", label: "Discount (Low First)" },
 ];
 
-// Prices can be a plain number (4.38) or a string ("US $5.99") - normalize to a number for sorting
 function getPriceValue(value) {
   if (value === undefined || value === null) return 0;
   if (typeof value === "number") return value;
@@ -139,8 +133,6 @@ function getPriceValue(value) {
   return isNaN(parsed) ? 0 : parsed;
 }
 
-// Nav labels are the plain brand name (e.g. "LASOL"), but some products store
-// brand as "Tag Space | LASOL". Compare against the last segment so both forms match.
 function matchesBrand(productBrand, selectedBrand) {
   if (!productBrand) return false;
   const normalized = productBrand.split("|").pop().trim();
@@ -148,9 +140,31 @@ function matchesBrand(productBrand, selectedBrand) {
 }
 
 const SIZE_OPTIONS = [
-  "24", "26", "28", "29", "30", "31", "32", "34", "36",
-  "40", "41", "42", "42.5", "43", "44", "45", "46",
-  "Free size", "XXS", "XS", "S", "M", "L", "XL", "XXL",
+  "24",
+  "26",
+  "28",
+  "29",
+  "30",
+  "31",
+  "32",
+  "34",
+  "36",
+  "40",
+  "41",
+  "42",
+  "42.5",
+  "43",
+  "44",
+  "45",
+  "46",
+  "Free size",
+  "XXS",
+  "XS",
+  "S",
+  "M",
+  "L",
+  "XL",
+  "XXL",
 ];
 
 const COLOR_OPTIONS = [
@@ -177,7 +191,7 @@ function FilterChip({ label, selected, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className={`min-h-[52px] w-full flex items-center justify-center text-center px-3 py-2 text-sm rounded-xl border transition-colors outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-1 ${
+      className={`min-h-[52px] grow-0 shrink-0 basis-[calc(33.333%-0.34rem)] flex items-center justify-center text-center px-3 py-2 text-sm rounded-xl border transition-colors outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-1 ${
         selected
           ? "border-black bg-black text-white"
           : "border-gray-300 text-black hover:bg-gray-50"
@@ -211,7 +225,7 @@ function FilterDrawer({ isOpen, onClose, sortBy, setSortBy }) {
 
   const toggleValue = (list, setList, value) => {
     setList(
-      list.includes(value) ? list.filter((v) => v !== value) : [...list, value]
+      list.includes(value) ? list.filter((v) => v !== value) : [...list, value],
     );
   };
 
@@ -239,7 +253,6 @@ function FilterDrawer({ isOpen, onClose, sortBy, setSortBy }) {
 
   return (
     <>
-      {/* Backdrop */}
       <div
         onClick={onClose}
         className={`fixed inset-0 bg-black/50 z-40 transition-opacity duration-300 ${
@@ -247,16 +260,14 @@ function FilterDrawer({ isOpen, onClose, sortBy, setSortBy }) {
         }`}
       />
 
-      {/* Drawer Panel */}
       <div
-        className={`fixed top-0 right-0 h-full w-full sm:w-[500px] bg-white z-50 flex flex-col shadow-xl transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 right-0 h-full w-full md:w-[420px] lg:w-[500px] bg-white z-50 flex flex-col shadow-xl transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
         role="dialog"
         aria-modal="true"
         aria-label="Filter"
       >
-        {/* Header */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 shrink-0">
           <h2 className="text-2xl font-bold">Filter</h2>
           <button type="button" onClick={onClose} aria-label="Close filter">
@@ -274,9 +285,7 @@ function FilterDrawer({ isOpen, onClose, sortBy, setSortBy }) {
           </button>
         </div>
 
-        {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto px-6 py-6">
-          {/* Sort By */}
           <div className="mb-8">
             <h3 className="text-xl font-bold mb-4">Sort by</h3>
             <div className="flex flex-col gap-3">
@@ -298,7 +307,6 @@ function FilterDrawer({ isOpen, onClose, sortBy, setSortBy }) {
             </div>
           </div>
 
-          {/* Price Range */}
           <div className="mb-8">
             <h3 className="text-xl font-bold mb-4">Price Range</h3>
             <p className="text-center font-semibold mb-4">
@@ -308,7 +316,10 @@ function FilterDrawer({ isOpen, onClose, sortBy, setSortBy }) {
               <div className="absolute left-0 right-0 h-1 bg-gray-200 rounded-full" />
               <div
                 className="absolute h-1 bg-gray-500 rounded-full"
-                style={{ left: `${minPercent}%`, right: `${100 - maxPercent}%` }}
+                style={{
+                  left: `${minPercent}%`,
+                  right: `${100 - maxPercent}%`,
+                }}
               />
               <input
                 type="range"
@@ -333,25 +344,25 @@ function FilterDrawer({ isOpen, onClose, sortBy, setSortBy }) {
             </div>
           </div>
 
-          {/* Size */}
           <div className="mb-8">
             <h3 className="text-xl font-bold mb-4">Size</h3>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="flex flex-wrap gap-2">
               {SIZE_OPTIONS.map((size) => (
                 <FilterChip
                   key={size}
                   label={size}
                   selected={selectedSizes.includes(size)}
-                  onClick={() => toggleValue(selectedSizes, setSelectedSizes, size)}
+                  onClick={() =>
+                    toggleValue(selectedSizes, setSelectedSizes, size)
+                  }
                 />
               ))}
             </div>
           </div>
 
-          {/* Color */}
           <div className="mb-2">
             <h3 className="text-xl font-bold mb-4">Color</h3>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="flex flex-wrap gap-2">
               {COLOR_OPTIONS.map((color) => (
                 <button
                   key={color.name}
@@ -359,7 +370,7 @@ function FilterDrawer({ isOpen, onClose, sortBy, setSortBy }) {
                   onClick={() =>
                     toggleValue(selectedColors, setSelectedColors, color.name)
                   }
-                  className={`min-h-[52px] w-full flex items-center justify-center gap-2 px-3 py-2 text-sm rounded-xl border transition-colors outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-1 ${
+                  className={`min-h-[52px] grow-0 shrink-0 basis-[calc(33.333%-0.34rem)] flex items-center justify-center gap-2 px-3 py-2 text-sm rounded-xl border transition-colors outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-1 ${
                     selectedColors.includes(color.name)
                       ? "border-black bg-black text-white"
                       : "border-gray-300 text-black hover:bg-gray-50"
@@ -378,7 +389,6 @@ function FilterDrawer({ isOpen, onClose, sortBy, setSortBy }) {
           </div>
         </div>
 
-        {/* Footer */}
         <div className="flex items-center gap-3 px-6 py-4 border-t border-gray-100 shrink-0">
           <button
             type="button"
@@ -401,11 +411,6 @@ function FilterDrawer({ isOpen, onClose, sortBy, setSortBy }) {
 }
 
 export default function Men() {
-  // activeCategory is now an ARRAY of selected brand names (multi-select,
-  // like the real site's brand chips). Empty array = no brand filter = show
-  // everything. Reusing the same state/handler name as before, just widened
-  // from a single string to an array so multiple brands can be active and
-  // each one can be toggled independently.
   const [activeCategory, setActiveCategory] = useState([]);
   const [, setStartIndex] = useState(0);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -472,12 +477,9 @@ export default function Men() {
     el.scrollBy({ left: el.clientWidth * 0.8, behavior: "smooth" });
   };
 
-  // Toggles a brand in/out of the active selection, instead of replacing it.
-  // Clicking a selected brand again deselects it; clicking an unselected one
-  // adds it alongside any brands already selected.
   const handleBrandClick = (name) => {
     setActiveCategory((prev) =>
-      prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name]
+      prev.includes(name) ? prev.filter((n) => n !== name) : [...prev, name],
     );
   };
 
@@ -539,7 +541,7 @@ export default function Men() {
       name: "Modern Rhythm Graphic T-Shirt",
       price: 13.95,
       brand: "TEN11",
-      colors: ["#00000", "#fffdd0"],
+      colors: ["#000000", "#fffdd0"],
     },
     {
       id: 8,
@@ -575,7 +577,6 @@ export default function Men() {
       brand: "361° Sport",
       colors: ["#000", "#fff"],
     },
-
     {
       id: 12,
       image:
@@ -650,7 +651,7 @@ export default function Men() {
       name: "Striped Sport Graphic T-Shirt",
       price: 28.95,
       brand: "361° Sport",
-      colors: ["#800080", "fff"],
+      colors: ["#800080", "#fff"],
     },
     {
       id: 21,
@@ -820,25 +821,18 @@ export default function Men() {
     },
   ];
 
-  // activeCategory (array) now drives multi-select brand filtering. No brands
-  // selected => show everything. One or more selected => show the union of
-  // matching products (a product needs to match at least one selected brand).
-  // Brands with zero matching products in this limited dataset correctly
-  // produce an empty grid rather than an error or fallback.
   const brandFilteredItems =
     activeCategory.length === 0
       ? categoryItems
       : categoryItems.filter((item) =>
-          activeCategory.some((selected) => matchesBrand(item.brand, selected))
+          activeCategory.some((selected) => matchesBrand(item.brand, selected)),
         );
 
-  // Keep original order (with a stable index) so "Recommend" / "New Items" can restore it
   const sortedItems = [...brandFilteredItems]
     .map((item, index) => ({ ...item, __index: index }))
     .sort((a, b) => {
       switch (sortBy) {
         case "new":
-          // Most recently added items first
           return b.__index - a.__index;
         case "price_desc":
           return getPriceValue(b.price) - getPriceValue(a.price);
@@ -872,16 +866,17 @@ export default function Men() {
     <div className="min-h-screen bg-white flex justify-center">
       <div className="w-full max-w-[1322px]">
         {/* Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-y-2 px-4 sm:px-6 py-3 border-b border-gray-100">
-          <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
-            <h1 className="whitespace-nowrap text-[16px]">
-              New In <span className="ml-1 text-black-000">(40 Items)</span>
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 px-4 sm:px-6 py-3 border-b border-gray-100">
+          {/* Left Section */}
+          <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0 overflow-hidden">
+            <h1 className="whitespace-nowrap text-[16px] shrink-0">
+              New In <span className="ml-1 text-black">(40 Items)</span>
             </h1>
 
             <button
               type="button"
               onClick={() => setIsFilterOpen(true)}
-              className="flex items-center h-9 px-4 border-2 border-black rounded-md bg-white hover:bg-gray-50 transition shrink-0"
+              className="flex items-center h-11 lg:h-9 px-4 border-2 border-black rounded-md bg-white hover:bg-gray-50 transition shrink-0"
             >
               <span className="mr-2">
                 <svg
@@ -895,14 +890,13 @@ export default function Men() {
               Filter
             </button>
 
-            {/* Brand Navigation Carousel */}
             {hasCarousel && (
               <button
                 type="button"
                 onClick={handlePrevCategory}
                 disabled={!canScrollLeft}
                 aria-label="Previous brands"
-                className="flex items-center justify-center h-8 w-8 text-gray-700 hover:text-black disabled:opacity-30 disabled:cursor-not-allowed transition shrink-0"
+                className="hidden md:flex items-center justify-center h-8 w-8 text-gray-700 hover:text-black disabled:opacity-30 disabled:cursor-not-allowed transition shrink-0"
               >
                 &#10094;
               </button>
@@ -910,7 +904,8 @@ export default function Men() {
 
             <div
               ref={scrollRef}
-              className="flex items-center gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory min-w-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              className="flex flex-1 min-w-0 items-center gap-3 overflow-x-auto scroll-smooth snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              style={{ WebkitOverflowScrolling: "touch" }}
             >
               {categories.map((category) => (
                 <button
@@ -934,17 +929,17 @@ export default function Men() {
                 onClick={handleNextCategory}
                 disabled={!canScrollRight}
                 aria-label="Next brands"
-                className="flex items-center justify-center h-8 w-8 text-gray-700 hover:text-black disabled:opacity-30 disabled:cursor-not-allowed transition shrink-0"
+                className="hidden md:flex items-center justify-center h-8 w-8 text-gray-700 hover:text-black disabled:opacity-30 disabled:cursor-not-allowed transition shrink-0"
               >
                 &#10095;
               </button>
             )}
           </div>
 
-          {/* Sort Menu */}
+          {/* Right Section */}
           <div
             ref={sortMenuRef}
-            className="relative ml-4"
+            className="relative w-full lg:w-auto"
             onMouseEnter={() => setIsSortOpen(true)}
             onMouseLeave={() => setIsSortOpen(false)}
           >
@@ -953,7 +948,7 @@ export default function Men() {
               onClick={() => setIsSortOpen((open) => !open)}
               aria-haspopup="true"
               aria-expanded={isSortOpen}
-              className="flex items-center gap-2 h-9 px-4 bg-gray-100 border-0 rounded-md whitespace-nowrap hover:bg-gray-200 transition"
+              className="flex w-full lg:w-auto lg:min-w-[190px] justify-center lg:justify-start items-center gap-2 h-11 lg:h-9 px-4 bg-gray-100 rounded-md hover:bg-gray-200 transition whitespace-nowrap"
             >
               <svg
                 stroke="currentColor"
@@ -965,13 +960,14 @@ export default function Men() {
                 xmlns="http://www.w3.org/2000/svg"
                 style={{ transform: "translateY(-2px)" }}
               >
-                <path d="M41 288h238c21.4 0 32.1 25.9 17 41L177 448c-9.4 9.4-24.6 9.4-33.9 0L24 329c-15.1-15.1-4.4-41 17-41zm255-105L177 64c-9.4-9.4-24.6-9.4-33.9 0L24 183c-15.1 15.1-4.4 41 17 41h238c21.4 0 32.1-25.9 17-41z"></path>
+                <path d="M41 288h238c21.4 0 32.1 25.9 17 41L177 448c-9.4 9.4-24.6 9.4-33.9 0L24 329c-15.1-15.1-4.4-41 17-41zm255-105L177 64c-9.4-9.4-24.6-9.4-33.9 0L24 183c-15.1 15.1-4.4 41 17 41h238c21.4 0 32.1-25.9 17-41z" />
               </svg>
+
               <span>Sort by: {activeSortLabel}</span>
             </button>
 
             {isSortOpen && (
-              <div className="absolute right-0 top-full z-10 w-56 bg-white border border-gray-200 rounded-md shadow-lg py-1">
+              <div className="absolute right-0 top-full z-10 mt-1 w-full lg:w-56 bg-white border border-gray-200 rounded-md shadow-lg py-1">
                 {SORT_OPTIONS.map((option) => (
                   <button
                     key={option.value}
@@ -994,27 +990,28 @@ export default function Men() {
           </div>
         </div>
 
-        {/* Product Grid */}
-        {/*
-          NOTE: Tailwind's grid-cols-* utilities do not render in this project
-          (the gridTemplateColumns core plugin appears to be disabled in
-          tailwind.config.js, which is outside the scope of this file). Rather
-          than depend on that utility, the column count here is plain CSS with
-          real @media rules at Tailwind's default breakpoints (640/768/1024px),
-          so it reflows correctly regardless of the Tailwind config.
-        */}
+        {/* 4-Image Grid Responsive Rule Set */}
         <style>{`
           .men-product-grid {
             display: grid;
+            width: 100%;
+            box-sizing: border-box;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 1rem;
             padding: 1rem;
           }
-          @media (min-width: 640px) {
+          @media (min-width: 768px) {
             .men-product-grid {
               grid-template-columns: repeat(4, minmax(0, 1fr));
               gap: 1.5rem;
               padding: 1.5rem;
+            }
+          }
+          @media (min-width: 1280px) {
+            .men-product-grid {
+              grid-template-columns: repeat(4, minmax(0, 1fr));
+              gap: 1.75rem;
+              padding: 1.5rem 0.5rem;
             }
           }
         `}</style>
