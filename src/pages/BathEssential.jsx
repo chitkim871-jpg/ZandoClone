@@ -10,7 +10,7 @@ function CategoryCard({ product }) {
   return (
     <div className="overflow-hidden flex flex-col w-full bg-white">
       {/* Product Image Wrapper - Made responsive */}
-      <div className="relative w-full aspect-[305/406] overflow-hidden bg-gray-50 cursor-pointer">
+      <div className="relative w-full aspect-305/406 overflow-hidden bg-gray-50 cursor-pointer">
         <img
           src={image}
           alt={name}
