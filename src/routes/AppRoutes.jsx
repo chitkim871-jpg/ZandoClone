@@ -24,7 +24,7 @@ export default function AppRoutes() {
       <Route path="/cart" element={<Cart />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/bath-essentials" element={<BathEssential />} />
+      <Route path="/bath-essential" element={<BathEssential />} />
     </Routes>
   );
 }
