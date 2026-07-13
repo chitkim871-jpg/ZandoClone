@@ -413,7 +413,7 @@ function FilterDrawer({ isOpen, onClose, sortBy, setSortBy }) {
   );
 }
 
-export default function Men() {
+export default function Clothing() {
   // activeCategory is an ARRAY of selected nav labels (multi-select, same as
   // Men.jsx). Empty array = nothing selected = show everything.
   const [activeCategory, setActiveCategory] = useState([]);
