@@ -1,52 +1,56 @@
-import { useState } from "react";
-import { Heart, SquareIcon } from "lucide-react";
-
-export default function CategoryCard() {
-  const [liked, setLiked] = useState(false);
+export default function CategoryCard({ product }) {
+  const {
+    image,
+    name: title,
+    price,
+    originalPrice: oldPrice,
+    discount,
+    brand,
+    colors,
+  } = product || {};
 
   return (
-    <div className="flex gap-5">
-      <div className="w-[335px] bg-white pt-10">
-        {/* Image Container */}
-        <div className="relative">
-          <img
-            src="https://zandokh.com/image/cache/catalog/products/2026-06/75126041370/JOTOYS%20(2)-cr-450x672.jpg"
-            alt="Toy"
-            className="w-full h-[450px] object-cover"
-          />
+    <div className=" overflow-hidden pl-1">
+      <div className="relative">
+        <img
+          src={image}
+          alt={title}
+          className="w-[304px] h-[406px] object-cover"
+        />
 
-          {/* Text on Image */}
-          <div className="absolute bottom-7 right-0 rotate-[-90deg] text-[16px] px-0 py-0">
-            JOTOYS
-          </div>
+        <div className="absolute top-3 left-3 bg-red-600 text-white px-2 py-1 rounded">
+          {discount}%
         </div>
 
-        {/* Product Info */}
-        <div className="mt-3">
-          <div className="flex items-center justify-between">
-            <p className="text-lg font-semibold">$12.99</p>
-
-            <button
-              onClick={() => setLiked(!liked)}
-              className="p-0 leading-none"
-            >
-              <Heart
-                size={18}
-                className={liked ? "fill-black text-black" : "text-black"}
-              />
-            </button>
-          </div>
-
-          <p className="text-lg">Blind Box</p>
-          <div className="flex gap-1 pt-2">
-            <SquareIcon size={14} className="text-black" />
-            <SquareIcon size={14} className="text-black" />
-            <SquareIcon size={14} className="text-black" />
-            <SquareIcon size={14} className="text-black" />
-          </div>
+        <div className="absolute bottom-19 right-2 -rotate-90 origin-bottom-right text-sm font-medium tracking-widest uppercase">
+          {brand}
         </div>
       </div>
-      
+
+      <div className="p-3">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="text-red-600 font-bold">{price}</span>
+
+            <span className="line-through text-gray-400">{oldPrice}</span>
+          </div>
+
+          <button className="hover:text-red-500 transition">
+            <span className="material-symbols-outlined">favorite</span>
+          </button>
+        </div>
+
+        <p>{title}</p>
+        <div className="flex gap-2 mt-3">
+          {colors?.map((color, index) => (
+            <span
+              key={index}
+              className="w-4 h-4 rounded-sm border border-gray-950"
+              style={{ backgroundColor: color }}
+            />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
