@@ -12,7 +12,7 @@ import Register from "../pages/Register.jsx";
 import BathEssential from "../pages/BathEssential.jsx";
 import WomenClothing from "../pages/WomenClothing.jsx";
 import Girl from "../pages/Girl.jsx";
-
+import Clothing from "../pages/Clothing.jsx";
 
 export default function AppRoutes() {
   return (
@@ -30,6 +30,7 @@ export default function AppRoutes() {
       <Route path="/bathessential" element={<BathEssential />} />
       <Route path="/womenclothing" element={<WomenClothing />} />
       <Route path="/girl" element={<Girl />} />
+      <Route path="/clothing" element={<Clothing />} />
     </Routes>
   );
 }
