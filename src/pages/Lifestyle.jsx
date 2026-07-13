@@ -751,7 +751,7 @@ export default function Lifestyle() {
 
               <button
                 onClick={() => setIsFilterOpen(true)}
-                className="h-9 px-4 md:px-5 border border-gray-300 text-[14px] md:text-[16px] bg-white hover:bg-gray-50 transition whitespace-nowrap"
+                className="flex items-center justify-center gap-1.5 h-[40px] px-4 border-2 rounded-[4px] bg-white transition-colors select-none"
               >
                 ☰ Filter
               </button>

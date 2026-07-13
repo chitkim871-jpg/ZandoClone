@@ -727,16 +727,7 @@ export default function Lifestyle_living() {
 
               <button
                 onClick={() => setIsFilterOpen(true)}
-                className="
-        h-9
-        px-4 md:px-5
-        border border-gray-300
-        text-[14px] md:text-[16px]
-        bg-white
-        hover:bg-gray-50
-        transition
-        whitespace-nowrap
-      "
+                className="flex items-center justify-center gap-1.5 h-[40px] px-4 border-2 rounded-[4px] bg-white transition-colors select-none"
               >
                 ☰ Filter
               </button>
@@ -746,19 +737,18 @@ export default function Lifestyle_living() {
                   key={category.name}
                   onClick={() => setActiveCategory(category.name)}
                   className={`
-          h-9
-          px-4 md:px-5
-          rounded
-          border
-          text-[14px] md:text-[16px]
-          whitespace-nowrap
-          transition-colors
-          ${
-            activeCategory === category.name
-              ? "bg-black text-white border-black"
-              : "bg-white text-black border-gray-300 hover:bg-gray-100"
-          }
-        `}
+                    h-9
+                    px-4 md:px-5
+                    rounded
+                    border
+                    text-[14px] md:text-[16px]
+                    whitespace-nowrap
+                    transition-colors
+                    ${activeCategory === category.name
+                          ? "bg-black text-white border-black"
+                          : "bg-white text-black border-gray-300 hover:bg-gray-100"
+                        }
+                  `}
                 >
                   {category.name} ({category.count})
                 </button>
@@ -769,19 +759,19 @@ export default function Lifestyle_living() {
             <div className="relative group w-full sm:w-56 lg:w-auto">
               <button
                 className="
-        w-full
-        md:w-[240px]
-        lg:w-[300px]
-        h-12
-        px-5
-        border border-gray-300
-        rounded
-        text-[14px]
-        md:text-[16px]
-        bg-white
-        hover:bg-gray-50
-        transition
-      "
+                  w-full
+                  md:w-[240px]
+                  lg:w-[300px]
+                  h-12
+                  px-5
+                  border border-gray-300
+                  rounded
+                  text-[14px]
+                  md:text-[16px]
+                  bg-white
+                  hover:bg-gray-50
+                  transition
+                "
               >
                 ⇅ Sort by:{" "}
                 {sortOptions.find((item) => item.value === selectedSort)?.label}
@@ -789,35 +779,35 @@ export default function Lifestyle_living() {
 
               <div
                 className="
-        absolute
-        right-0
-        top-full
-        mt-1
-        hidden
-        group-hover:block
-        w-full
-        md:w-[240px]
-        lg:w-56
-        bg-white
-        border border-gray-300
-        rounded-md
-        shadow-lg
-        z-50
-      "
+                  absolute
+                  right-0
+                  top-full
+                  mt-1
+                  hidden
+                  group-hover:block
+                  w-full
+                  md:w-[240px]
+                  lg:w-56
+                  bg-white
+                  border border-gray-300
+                  rounded-md
+                  shadow-lg
+                  z-50
+                "
               >
                 {sortOptions.map((option) => (
                   <button
                     key={option.value}
                     onClick={() => setSelectedSort(option.value)}
                     className="
-            block
-            w-full
-            px-4
-            py-2
-            text-left
-            text-[15px]
-            hover:bg-gray-100
-          "
+                      block
+                      w-full
+                      px-4
+                      py-2
+                      text-left
+                      text-[15px]
+                      hover:bg-gray-100
+                    "
                   >
                     {option.label}
                   </button>
@@ -877,11 +867,10 @@ export default function Lifestyle_living() {
                         key={brand}
                         type="button"
                         onClick={() => setSelectedBrand(brand)}
-                        className={`rounded-sm border px-4 py-2 text-[16px] transition-all ${
-                          selectedBrand === brand
+                        className={`rounded-sm border px-4 py-2 text-[16px] transition-all ${selectedBrand === brand
                             ? "border-black bg-black text-white"
                             : "border-gray-300 bg-white hover:border-black"
-                        }`}
+                          }`}
                       >
                         {brand}
                       </button>
@@ -916,11 +905,10 @@ export default function Lifestyle_living() {
                         key={size}
                         type="button"
                         onClick={() => setSelectedSize(size)}
-                        className={`rounded-sm border px-4 py-2 text-[16px] ${
-                          selectedSize === size
+                        className={`rounded-sm border px-4 py-2 text-[16px] ${selectedSize === size
                             ? "border-black  "
                             : "border-gray-300 bg-white hover:border-black  "
-                        }`}
+                          }`}
                       >
                         {size}
                       </button>
@@ -937,11 +925,10 @@ export default function Lifestyle_living() {
                           key={color}
                           type="button"
                           onClick={() => toggleColor(color)}
-                          className={`flex items-center justify-center gap-2  border px-3 py-2 text-sm ${
-                            selectedColors.includes(color)
+                          className={`flex items-center justify-center gap-2  border px-3 py-2 text-sm ${selectedColors.includes(color)
                               ? "border-black bg-black text-white"
                               : "border-gray-300 bg-white text-gray-700 hover:bg-gray-100"
-                          }`}
+                            }`}
                         >
                           <span
                             className="w-3.5 h-3.5 rounded-sm border border-gray-300"
